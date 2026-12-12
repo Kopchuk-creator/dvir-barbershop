@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Барбершоп «Двір» — стрижки у Львові, Підзамче</title>
+  <meta name="description" content="Барбершоп «Двір» у Львові, через арку на Підзамчі. Стрижки, фейд, борода і гоління небезпечною бритвою. Онлайн-запис без черги.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=33">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold-stroke" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ecd6a2"/>
+        <stop offset=".6" stop-color="#d4b273"/>
+        <stop offset="1" stop-color="#b8924f"/>
+      </linearGradient>
+      <!-- золото для діагональних ліній (hero і меню): м'який перехід без яскравих відблисків -->
+      <linearGradient id="hero-line-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+        <stop offset="0" stop-color="#b8924f"/>
+        <stop offset=".45" stop-color="#e2c78e"/>
+        <stop offset="1" stop-color="#b8924f"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="logo" href="#top" aria-label="Барбершоп «Двір», на головну">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="url(#gold-stroke)" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18" fill="none" stroke="url(#gold-stroke)" stroke-width=".8"/>
+        <path d="M15 34V22a9 9 0 0 1 18 0v12" fill="none" stroke="url(#gold-stroke)" stroke-width="2"/>
+        <text x="24" y="31" text-anchor="middle" font-family="Yeseva One, serif" font-size="12" fill="url(#gold-stroke)">Д</text>
+      </svg>
+    </a>
+
+    <nav class="nav" aria-label="Головне меню">
+      <!-- порядок як у структурі: 2 Про нас → 3 Послуги й ціни → 4 Майстри → 5 Запис і як знайти -->
+      <a href="#about">Про нас</a>
+      <a href="#services">Послуги й ціни</a>
+      <a href="#barbers">Майстри</a>
+      <a href="#contacts">Як знайти</a>
+    </nav>
+
+    <a class="btn-gold btn-gold--sm topbar__cta" href="#booking">Записатися</a>
+
+    <!-- бургер: видно лише на планшеті й телефоні -->
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Відкрити меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Мобільне меню: відкривається діагональною «шторкою» із золотою лінією, як у hero -->
+  <nav class="menu" id="site-menu" aria-label="Меню сайту" inert>
+    <ol class="menu__list">
+      <li><a href="#about"><span class="menu__num">01</span><span class="menu__text">Про нас</span></a></li>
+      <li><a href="#services"><span class="menu__num">02</span><span class="menu__text">Послуги й ціни</span></a></li>
+      <li><a href="#barbers"><span class="menu__num">03</span><span class="menu__text">Майстри</span></a></li>
+      <li><a href="#contacts"><span class="menu__num">04</span><span class="menu__text">Як знайти</span></a></li>
+    </ol>
+    <div class="menu__footer">
+      <a class="btn-gold" href="#booking">Записатися</a>
+      <!-- [дані клієнта]: точна адреса і графік -->
+      <p class="menu__meta">Львів, Підзамче · вхід через арку</p>
+    </div>
+  </nav>
+  <svg class="menu-sweep" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="30" y1="0" x2="0" y2="100"/>
+  </svg>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <!-- Фонове відео: барбер укладає стрижку. Без звуку, без кнопок,
+             грає один раз і зупиняється на останньому кадрі (готова стрижка).
+             playsinline — щоб на iPhone не відкривалося на весь екран.
+             Браузер бере перше джерело, яке підходить: на широкому екрані — чітке 1080p (10,6 МБ),
+             на телефоні — легке 720p (4,5 МБ), там різниці в чіткості майже не видно. -->
+        <video class="hero__video" autoplay muted playsinline preload="auto"
+               disablepictureinpicture aria-hidden="true">
+          <source src="video/hero-1080.mp4?v=1" type="video/mp4" media="(min-width: 861px)">
+          <source src="video/hero-720.mp4?v=1" type="video/mp4">
+        </video>
+        <!-- Останній кадр відео окремим чітким фото. Коли відео дограє,
+             воно плавно змінюється на це фото (js/hero-video.js), бо зупинений кадр відео виглядає розмитим. -->
+        <img class="hero__video hero__still" src="img/hero-end.jpg?v=2" alt="" aria-hidden="true"
+             width="1920" height="1080" decoding="async" fetchpriority="low">
+      </div>
+      <!-- Золота лінія по діагоналі. Координати в % ширини/висоти:
+           x1 = --edge-top, x2 = --edge-bottom (див. css/style.css) -->
+      <svg class="hero__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line class="hero__line-desk" x1="62.5" y1="0" x2="39" y2="100"/>
+        <line class="hero__line-tab" x1="68" y1="0" x2="46" y2="100"/>
+      </svg>
+
+      <div class="hero__content">
+        <!-- коротка надпис-зноска: одразу видно, що це і де -->
+        <p class="hero__eyebrow">Барбершоп «Двір» · Львів, Підзамче</p>
+        <div class="hero__heading">
+          <h1 class="hero__title" id="hero-title">
+            <span>Чоловічі стрижки</span>
+            <span>і борода у Львові</span>
+          </h1>
+        </div>
+        <p class="hero__text">
+          Стрижка, яку не доведеться поправляти вдома. Фейд, класика, борода
+          і гоління небезпечною бритвою. Записуєтесь онлайн і приходите у свій час, без черги.
+        </p>
+        <!-- дві дії: «Записатися» — для тих, хто вже готовий;
+             «Наші майстри» — для тих, кому спершу треба придивитися -->
+        <div class="hero__actions">
+          <a class="btn-gold" href="#booking">
+            Записатися
+            <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn-ghost" href="#barbers">Наші майстри</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Про нас: прогулянка від вулиці до крісла майстра.
+         Відео розкладене на кадри (video/walk/frames), js/about-walk.js показує кадр
+         залежно від прокрутки. Блок із камерою «прилипає» до екрана, а текстові зупинки
+         пропливають поверх. d-*.webp — широкий кадр, m-*.webp — вертикальний для телефона. -->
+    <section class="about" id="about" aria-labelledby="about-title"
+             data-frames="181" data-path="video/walk/frames/" data-v="5">
+      <div class="about__sticky">
+        <picture>
+          <source media="(orientation: portrait)" srcset="video/walk/frames/m-000.webp?v=5">
+          <img class="about__poster" src="video/walk/frames/d-000.webp?v=5" alt=""
+               width="1920" height="1080" loading="lazy" decoding="async">
+        </picture>
+        <canvas class="about__canvas" aria-hidden="true"></canvas>
+        <div class="about__shade" aria-hidden="true"></div>
+        <!-- шкала шляху праворуч: чотири зупинки, золото доходить до поточної -->
+        <ol class="about__rail" aria-hidden="true">
+          <li><span>01</span><b>Арка</b></li>
+          <li><span>02</span><b>Двір</b></li>
+          <li><span>03</span><b>Двері</b></li>
+          <li><span>04</span><b>Крісло</b></li>
+        </ol>
+        <p class="about__place" aria-hidden="true">Львів · Підзамче</p>
+        <!-- підказка на старті: зникає, щойно почали гортати -->
+        <p class="about__cue" aria-hidden="true">Гортайте — зайдемо всередину</p>
+      </div>
+
+      <div class="about__steps">
+        <!-- data-frame — кадр, який показуємо цій зупинці, якщо анімації вимкнені -->
+        <article class="about__step" data-frame="30">
+          <div class="about__card">
+            <p class="about__num" aria-hidden="true">01</p>
+            <p class="about__eyebrow">Про нас</p>
+            <h2 class="about__title" id="about-title">
+              <span>Нас не видно</span>
+              <span>з вулиці</span>
+            </h2>
+            <p class="about__text">
+              І це навмисно. «Двір» сховався за аркою на Підзамчі: без вітрини
+              й вуличного шуму, лише тихий львівський двір і тепле світло у вікні.
+            </p>
+          </div>
+        </article>
+
+        <article class="about__step" data-frame="95">
+          <div class="about__card">
+            <p class="about__num" aria-hidden="true">02</p>
+            <p class="about__eyebrow">Історія</p>
+            <h3 class="about__title">
+              <span>Починалося</span>
+              <span>з друзів</span>
+            </h3>
+            <!-- [дані клієнта]: справжня історія і рік відкриття -->
+            <p class="about__text">
+              Остап стриг друзів у старій майстерні в цьому дворі. Друзі приводили друзів,
+              і майстерня стала барбершопом. Назва з’явилася сама собою.
+            </p>
+          </div>
+        </article>
+
+        <article class="about__step" data-frame="135">
+          <div class="about__card">
+            <p class="about__num" aria-hidden="true">03</p>
+            <p class="about__eyebrow">Як ми працюємо</p>
+            <h3 class="about__title">
+              <span>Ваш час —</span>
+              <span>тільки ваш</span>
+            </h3>
+            <p class="about__text">
+              Записуєтесь онлайн на конкретну годину, і вона ваша. Без черги й поспіху:
+              майстер має час вислухати, порадити і зробити стрижку, яку не доведеться
+              поправляти вдома.
+            </p>
+          </div>
+        </article>
+
+        <article class="about__step" data-frame="180">
+          <div class="about__card">
+            <p class="about__num" aria-hidden="true">04</p>
+            <p class="about__eyebrow">Ваше місце</p>
+            <h3 class="about__title">
+              <span>Крісло вже</span>
+              <span>чекає на вас</span>
+            </h3>
+            <p class="about__text">
+              Тиша, тепле світло і майстер, який знає свою справу. Залишилось обрати зручний час.
+            </p>
+            <div class="about__actions">
+              <a class="btn-gold" href="#booking">
+                Записатися
+                <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn-ghost" href="#barbers">Наші майстри</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/menu.js?v=1" defer></script>
+  <script src="js/hero-video.js?v=3" defer></script>
+  <script src="js/about-walk.js?v=4" defer></script>
+</body>
+</html>
