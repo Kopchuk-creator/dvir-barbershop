@@ -8,7 +8,1295 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=33">
+  <!-- Усі стилі сайту (раніше css/style.css) -->
+  <style>
+/* ===== Барбершоп «Двір» ===== */
+
+/* Зсув діагоналі для анімації появи: 0% — смуга на своєму місці */
+@property --reveal {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+:root {
+  --black: #050505;
+  --white: #f4f1ea;
+  --muted: #d9d4c9;
+
+  /* Золото м'яке, матове: два-три близькі тони без різких «переливів» */
+  --gold: #dcbd7c;
+  --gold-text: linear-gradient(180deg, #f0dcaa 0%, #dcbd7c 55%, #bf9a5a 100%);
+  --gold-fill: linear-gradient(180deg, #e4c88c 0%, #c9a463 100%);
+  --gold-line: linear-gradient(90deg, #c9a463 0%, #e8d3a0 50%, #c9a463 100%);
+
+  /* діагональ фото: верх і низ (у % від ширини екрана) — нахил як у референсі */
+  --edge-top: 62.5%;
+  --edge-bottom: 39%;
+
+  --pad-x: clamp(20px, 4.4vw, 72px);
+  --font-display: "Yeseva One", "Times New Roman", serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid #dcbd7c;
+  outline-offset: 3px;
+}
+
+/* ===== Верхня панель ===== */
+
+/* Хедер без плашки: лого зліва, меню рівно по центру, кнопка справа.
+   Три колонки 1fr · auto · 1fr — середня завжди в центрі екрана,
+   незалежно від ширини лого і кнопки. */
+.topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 30;            /* над мобільним меню, щоб бургер-хрестик був клікабельний */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 84px;
+  padding: 0 var(--pad-x);
+}
+
+.logo { display: flex; flex-shrink: 0; justify-self: start; }
+
+.nav {
+  display: flex;
+  gap: clamp(24px, 3.2vw, 48px);
+}
+
+.nav a {
+  position: relative;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  transition: color 0.2s;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.nav a:hover { color: var(--gold); }
+.nav a:hover::after,
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* кнопка (десктоп) і бургер (планшет/телефон) займають праву колонку —
+   на екрані одночасно видно лише щось одне з них */
+.topbar__cta,
+.burger { grid-column: 3; grid-row: 1; justify-self: end; }
+
+/* «Липкий» хедер (js/header.js): нижче hero він закріплений угорі екрана, але схований;
+   виїжджає, коли гортаємо вгору. Тут уже потрібне тло — темне, без скла, з тонкою золотою лінією знизу */
+.topbar--sticky {
+  position: fixed;
+  height: 72px;
+  background: rgba(5, 5, 5, 0.94);
+  transform: translateY(-100%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.topbar--sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(220, 189, 124, 0), rgba(220, 189, 124, 0.35) 50%, rgba(220, 189, 124, 0));
+}
+.topbar--sticky.is-shown,
+.topbar--sticky:focus-within,
+body.menu-open .topbar--sticky { transform: none; }
+.topbar--instant { transition: none; }
+/* у меню-шторці своє тло — смуга хедера там не потрібна */
+body.menu-open .topbar--sticky { background: transparent; }
+body.menu-open .topbar--sticky::after { display: none; }
+
+/* кнопка з контуром теж може мати стрілку */
+.btn-ghost .btn-gold__arrow { transition: transform 0.2s; }
+.btn-ghost:hover .btn-gold__arrow { transform: translateX(4px); }
+
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  min-height: max(100vh, 620px);
+  min-height: max(100svh, 620px);
+  overflow: hidden;
+  background: var(--black);
+}
+
+/* поточне положення діагоналі (з урахуванням анімації) */
+.hero__media {
+  --et: calc(var(--edge-top) + var(--reveal));
+  --eb: calc(var(--edge-bottom) + var(--reveal));
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--et) 0, 100% 0, 100% 100%, var(--eb) 100%);
+}
+
+/* Відео опущене нижче (top), щоб голова не ховалася під хедером
+   і стояла ближче до середини екрана. Зсунуте вправо (right < 0),
+   щоб прибрати порожню цеглу справа. Верх і лівий край плавно тануть у чорний. */
+.hero__media .hero__video {
+  position: absolute;
+  top: 12%;
+  right: -6%;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 16%),
+    linear-gradient(to right, transparent 0, #000 8%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 16%),
+    linear-gradient(to right, transparent 0, #000 8%);
+  mask-composite: intersect;
+}
+
+/* Чітке фото останнього кадру лежить точно поверх відео (ті самі розміри й маски).
+   Сховане, поки відео грає; коли дограло — плавно проявляється. */
+.hero__media .hero__still {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero__media.is-ended .hero__still { opacity: 1; }
+
+/* ===== Золота лінія по діагоналі =====
+   Намальована вектором (SVG), тому край гладкий, без «сходинок» з пікселів.
+   vector-effect: non-scaling-stroke — товщина лінії однакова на будь-якому екрані.
+   Координати лінії в index.html збігаються з --edge-top / --edge-bottom. */
+.hero__line {
+  position: absolute;
+  inset: 0;
+  z-index: 1;             /* під хедером і текстом */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* угорі лінія плавно тане, як і відео, — не перетинає пункти меню */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 150px);
+  mask-image: linear-gradient(to bottom, transparent 40px, #000 150px);
+}
+
+.hero__line line {
+  stroke: url(#hero-line-gold);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+/* на середніх екранах інший нахил — показуємо другу лінію */
+.hero__line-tab { display: none; }
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: inherit;
+  max-width: 52vw;
+  padding: 120px var(--pad-x) 120px;
+}
+
+.hero__heading {
+  position: relative;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+/* тонка риска під заголовком, що м'яко тане вправо */
+.hero__heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #dcbd7c 0%, rgba(220, 189, 124, 0.5) 60%, rgba(220, 189, 124, 0) 100%);
+}
+
+/* зноска над заголовком: дрібно, великими літерами, з короткою рискою */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 4.4vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* кожен рядок має свій м'який золотий перелив згори донизу */
+.hero__title span {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* опис під заголовком: світліший, трохи більший і щільніший — читається легше */
+.hero__text {
+  max-width: 32em;
+  margin: 0 0 34px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #efebe3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* дві кнопки поруч; на вузькому екрані друга переходить під першу */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-gold,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 34px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* головна дія: матове золото без відблисків */
+.btn-gold {
+  border: 1px solid transparent;
+  background: var(--gold-fill);
+  color: #1d160a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(220, 189, 124, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* друга дія: прозора, з тонкою золотою рамкою — помітна, але не сперечається з головною */
+.btn-ghost {
+  border: 1px solid rgba(220, 189, 124, 0.5);
+  background: rgba(5, 5, 5, 0.25);
+  color: #ecdcb4;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: rgba(220, 189, 124, 0.08);
+  color: #f4e7c6;
+}
+
+.btn-gold__arrow {
+  width: 18px;
+  height: 18px;
+  margin-left: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+
+.btn-gold:hover .btn-gold__arrow { transform: translateX(4px); }
+
+.btn-gold--sm {
+  padding: 11px 24px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Бургер і мобільне меню ===== */
+
+/* Бургер: три золоті лінії в круглій рамці, середня коротша.
+   При відкритті лінії складаються в хрестик. */
+.burger {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(220, 189, 124, 0.45);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.burger span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-line);
+  transition:
+    transform 0.5s cubic-bezier(0.77, 0, 0.18, 1),
+    right 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.burger span:nth-child(1) { top: 15px; }
+.burger span:nth-child(2) { top: 21px; right: 19px; }
+.burger span:nth-child(3) { top: 27px; }
+
+.burger:hover {
+  border-color: #dcbd7c;
+  box-shadow: 0 0 16px rgba(220, 189, 124, 0.3);
+}
+
+.burger:hover span:nth-child(2) { right: 12px; }
+
+.burger[aria-expanded="true"] {
+  border-color: #dcbd7c;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 18px rgba(220, 189, 124, 0.35);
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* коли меню відкрите: хедер прикріплений згори, кнопка «Записатися» в ньому ховається
+   (вона є внизу меню), сторінка під меню не прокручується */
+body.menu-open { overflow: hidden; }
+body.menu-open .topbar { position: fixed; }
+.topbar__cta { transition: opacity 0.3s, transform 0.2s, filter 0.2s, box-shadow 0.2s; }
+body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
+
+/* Меню-шторка. Закрите — вузький клин за правим краєм екрана.
+   Відкрите — повний екран. Лівий край скошений, як діагональ у hero. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 6vh, 56px);
+  padding: 104px var(--pad-x) 40px;
+  overflow-y: auto;
+  background: #050505;
+  clip-path: polygon(130% 0, 100% 0, 100% 100%, 100% 100%);
+  visibility: hidden;
+  transition:
+    clip-path 0.75s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s linear 0.75s;
+}
+
+.menu.is-open {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, -30% 100%);
+  visibility: visible;
+  transition:
+    clip-path 0.75s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s;
+}
+
+/* золота лінія, що їде по скошеному краю шторки */
+.menu-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateX(102%);
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.menu-sweep line {
+  stroke: url(#hero-line-gold);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+.menu.is-open + .menu-sweep { transform: translateX(-32%); }
+
+/* пункти меню */
+.menu__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__list li {
+  border-bottom: 1px solid rgba(220, 189, 124, 0.14);
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.menu__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(12px, 2.4vh, 20px) 0;
+}
+
+.menu__num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #c9a463;
+}
+
+.menu__text {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 7.5vw, 52px);
+  line-height: 1.1;
+  color: var(--white);
+  transition: color 0.25s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.menu__list a:hover .menu__text,
+.menu__list a:focus-visible .menu__text {
+  color: #dcbd7c;
+  transform: translateX(10px);
+}
+
+.menu__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.menu__meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* поява пунктів по черзі, коли шторка вже майже відкрилась */
+.menu.is-open .menu__list li,
+.menu.is-open .menu__footer {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.menu.is-open .menu__list li:nth-child(1) { transition-delay: 0.35s; }
+.menu.is-open .menu__list li:nth-child(2) { transition-delay: 0.42s; }
+.menu.is-open .menu__list li:nth-child(3) { transition-delay: 0.49s; }
+.menu.is-open .menu__list li:nth-child(4) { transition-delay: 0.56s; }
+.menu.is-open .menu__footer { transition-delay: 0.65s; }
+
+/* ===== Анімація появи hero =====
+   1) золота лінія виїжджає справа наліво і «відкриває» фото;
+   2) фото злегка наближене і повільно стає на місце;
+   3) по черзі з'являються рядки заголовка, лінія, текст і кнопка.
+   backwards — після анімації елементи повертаються до звичайних стилів,
+   тож hover-ефекти кнопок працюють як раніше. */
+
+/* межа фото і лінія рухаються з однаковим зсувом і темпом — синхронно */
+.hero__media {
+  animation: hero-reveal 1.3s cubic-bezier(0.77, 0, 0.18, 1) 0.15s backwards;
+}
+
+.hero__line {
+  animation: hero-slide 1.3s cubic-bezier(0.77, 0, 0.18, 1) 0.15s backwards;
+}
+
+.hero__media .hero__video {
+  animation: hero-zoom 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards;
+}
+
+.topbar {
+  animation: hero-fade 0.8s ease 0.1s backwards;
+}
+
+.hero__title span {
+  animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero__title span:nth-child(1) { animation-delay: 0.6s; }
+.hero__title span:nth-child(2) { animation-delay: 0.72s; }
+.hero__title span:nth-child(3) { animation-delay: 0.84s; }
+
+.hero__heading::after {
+  transform-origin: left;
+  animation: hero-line 0.9s cubic-bezier(0.77, 0, 0.18, 1) 1.05s backwards;
+}
+
+.hero__text {
+  animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 1.15s backwards;
+}
+
+.hero__eyebrow {
+  animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards;
+}
+
+.hero__actions {
+  animation: hero-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 1.28s backwards;
+}
+
+@keyframes hero-reveal {
+  from { --reveal: 58%; }   /* смуга стартує одразу за правим краєм */
+  to   { --reveal: 0%; }
+}
+
+@keyframes hero-slide {
+  from { transform: translateX(58%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.14); }
+  to   { transform: scale(1); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== Про нас: прогулянка двором ===== */
+
+/* Висота секції = сума зупинок. Камера «прилипає» до екрана (sticky),
+   а зупинки з текстом пропливають поверх неї. */
+.about {
+  position: relative;
+}
+
+.about__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  --p: 0;                 /* пройдений шлях 0…1, ставить js/about-walk.js */
+}
+
+.about__poster,
+.about__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* полотно з кадрами з'являється, коли намальовано перший кадр */
+.about__canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.about__sticky.is-ready .about__canvas { opacity: 1; }
+
+/* затемнення: зліва під текстом, легше праворуч під шкалою,
+   а згори й знизу кадр тане в чорний фон сусідніх секцій */
+.about__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--black) 0%, rgba(5, 5, 5, 0) 16%, rgba(5, 5, 5, 0) 84%, var(--black) 100%),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.6) 34%, rgba(5, 5, 5, 0) 62%),
+    linear-gradient(270deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.4) 12%, rgba(5, 5, 5, 0) 24%);
+  pointer-events: none;
+}
+
+/* шкала шляху праворуч: назви зупинок, крапки на тонкій лінії.
+   --rail (0…1) — до якої зупинки дійшло золото, ставить js/about-walk.js */
+.about__rail {
+  --rail: 0;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: var(--pad-x);
+  margin: 0;
+  padding: 0 26px 0 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  transform: translateY(-50%);
+}
+/* лінія: тьмяна основа і золото поверх */
+.about__rail::before,
+.about__rail::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 3px;
+  width: 1px;
+  background: rgba(220, 189, 124, 0.22);
+}
+.about__rail::after {
+  background: linear-gradient(180deg, #c9a463, #e8d3a0);
+  transform: scaleY(var(--rail));
+  transform-origin: top;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.about__rail li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  transition: color 0.5s ease;
+}
+.about__rail span {
+  color: rgba(220, 189, 124, 0.55);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.5s ease;
+}
+.about__rail b { font-weight: inherit; }
+/* крапка зупинки — по центру лінії */
+.about__rail li::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -26px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(220, 189, 124, 0.55);
+  border-radius: 50%;
+  background: var(--black);
+  transform: translateY(-50%);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+.about__rail li.is-done::after { background: var(--gold); }
+.about__rail li.is-active { color: var(--white); }
+.about__rail li.is-active span { color: var(--gold); }
+.about__rail li.is-active::after {
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(220, 189, 124, 0.16);
+}
+
+/* підпис місця в лівому нижньому куті, як титр у кіно */
+.about__place {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad-x);
+  bottom: 40px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+}
+.about__place::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+/* підказка внизу по центру: тане в перші відсотки прокрутки */
+.about__cue {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 34px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.7);
+  transform: translateX(-50%);
+  opacity: clamp(0, 1 - var(--p) * 14, 1);
+  pointer-events: none;
+}
+.about__cue::after {
+  content: "";
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, var(--gold), rgba(220, 189, 124, 0));
+  transform-origin: top;
+  animation: about-cue 2.2s ease-in-out infinite;
+}
+@keyframes about-cue {
+  0%   { transform: scaleY(0); }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* зупинки йдуть поверх «прилиплої» камери: тягнемо їх угору на висоту екрана */
+.about__steps {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.about__step {
+  display: flex;
+  align-items: center;
+  min-height: 120vh;
+  min-height: 120svh;
+  padding: 0 var(--pad-x);
+}
+
+/* картка з текстом: проявляється, коли зупинка в центрі екрана.
+   Ховаємо її лише коли працює скрипт (.about--js), щоб без JS текст було видно */
+.about__card {
+  max-width: 30rem;
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.about--js .about__step:not(.is-active) .about__card {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* великий контурний номер зупинки над текстом */
+.about__num {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 6.4vw, 104px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(220, 189, 124, 0.6);
+  user-select: none;
+}
+
+/* назва зупинки з короткою золотою рискою перед нею */
+.about__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.about__eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.about__title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 60px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+.about__title span {
+  display: block;
+  width: fit-content;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about__text {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #efebe3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* ===== Послуги й ціни ===== */
+
+/* Секція на весь екран: ліворуч портрет на всю висоту, притиснутий до лівого краю,
+   праворуч одним блоком заголовок і прайс. Якщо екран низький і прайс не влазить,
+   секція росте, а не обрізає вміст. */
+.services {
+  position: relative;
+  overflow: hidden;
+}
+
+.services__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 50vw) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.services__photo {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+/* фото заповнює половину екрана; верх кадру (голова) завжди видно, обрізається лише низ пальта.
+   Краї тануть: згори в «Про нас», знизу в наступний блок, праворуч — у бік прайсу */
+.services__photo img {
+  position: absolute;
+  inset: clamp(16px, 4vh, 48px) 0 0;
+  display: block;
+  width: 100%;
+  height: calc(100% - clamp(16px, 4vh, 48px));
+  object-fit: cover;
+  object-position: 50% 0%;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 7%, #000 80%, transparent 100%),
+    linear-gradient(90deg, #000 0%, #000 66%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 7%, #000 80%, transparent 100%),
+    linear-gradient(90deg, #000 0%, #000 66%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* права половина по центру висоти; відступи залежать від висоти екрана, щоб усе влазило */
+.services__menu {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(40px, 7vh, 110px) var(--pad-x) clamp(20px, 4vh, 72px) clamp(24px, 3vw, 56px);
+}
+
+/* шапка: назва розділу з рискою і заголовок — той самий стиль, що в «Про нас» (H2 з мудборду) */
+.services__head {
+  margin: 0 0 clamp(24px, 4.4vh, 48px);
+}
+.services__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(12px, 2vh, 20px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.services__eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.services__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 60px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+/* знизу запас, щоб «р» і «ц» не обрізались градієнтом */
+.services__title span {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* «Прайс» між тонкими лініями з ромбами — як у старих прейскурантах */
+.services__label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.services__label::before,
+.services__label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(220, 189, 124, 0), rgba(220, 189, 124, 0.6));
+}
+.services__label::after { transform: scaleX(-1); }
+.services__label span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.services__label span::before,
+.services__label span::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.services__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* рядок: назва і тривалість ліворуч, ціна праворуч */
+.services__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 4px;
+  padding: clamp(12px, 2.2vh, 22px) 0;
+  border-bottom: 1px solid rgba(220, 189, 124, 0.16);
+  color: var(--white);
+  text-decoration: none;
+}
+/* золота лінія, що пробігає під рядком при наведенні */
+.services__row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.services__name {
+  grid-column: 1;
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease;
+}
+.services__time {
+  grid-column: 1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.45);
+}
+.services__tag {
+  grid-column: 1;
+  justify-self: start;
+  margin: 2px 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(220, 189, 124, 0.5);
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.services__price {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  min-width: 4.6em;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2vw, 32px);
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+/* наведення мишкою або фокус з клавіатури */
+.services__row:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 6px;
+}
+.services__row:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .services__row:hover::after { transform: scaleX(1); }
+  .services__row:hover .services__name { color: #f0dcaa; }
+}
+
+/* фірмовий комплекс: трохи світліший фон */
+.services__item--featured .services__row {
+  margin: 0 -18px;
+  padding-left: 18px;
+  padding-right: 18px;
+  background: linear-gradient(90deg, rgba(220, 189, 124, 0.09), rgba(220, 189, 124, 0.02));
+}
+
+.services__note {
+  margin: clamp(16px, 2.8vh, 28px) 0 0;
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(244, 241, 234, 0.55);
+}
+
+/* Низький екран ноутбука: тривалість стає поруч із назвою, а не під нею —
+   рядки прайсу нижчі, і вся секція влазить в один екран */
+@media (max-height: 820px) and (min-width: 861px) {
+  .services__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 14px;
+  }
+  .services__name { grid-column: 1; grid-row: 1; }
+  .services__time { grid-column: 2; grid-row: 1; }
+  .services__tag { grid-column: 1 / 3; grid-row: 2; }
+  .services__price { grid-column: 3; grid-row: 1 / span 2; }
+  .services__name { font-size: 17px; }
+  .services__price { font-size: 26px; }
+  .services__note { font-size: 13px; }
+}
+
+/* ===== Адаптив ===== */
+
+@media (max-width: 1100px) {
+  :root {
+    --edge-top: 68%;
+    --edge-bottom: 46%;
+  }
+  .hero__content { max-width: 60vw; }
+  /* фото вужче — зсуваємо кадр, щоб обличчя не ховалося під смугою */
+  .hero__media .hero__video { object-position: 50% 0%; }
+  .hero__line-desk { display: none; }
+  .hero__line-tab { display: inline; }
+}
+
+/* планшет і телефон: замість меню — бургер */
+@media (max-width: 1024px) {
+  .nav { display: none; }
+  .topbar__cta { display: none; }   /* «Записатися» є всередині меню */
+  .burger { display: block; }
+  .menu-sweep { display: block; }
+}
+
+@media (max-width: 860px) {
+
+  /* на телефоні смуги немає — фото просто плавно проявляється */
+  .hero__media {
+    clip-path: none;
+    animation: hero-fade 1.2s ease 0.1s backwards;
+  }
+  .hero__media .hero__video {
+    /* хедер прозорий, тож відео починається з самого верху (верх тане в чорний).
+       Висота — приблизно до зноски: кадр менше обрізається і обличчя видно над текстом */
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 54%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%);
+    object-position: 50% 0%;
+  }
+  /* затемнення знизу, щоб текст читався поверх фото */
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* темно лише під текстом, обличчя вгорі лишається світлим */
+    background: linear-gradient(0deg, rgba(5, 5, 5, 0.96) 35%, rgba(5, 5, 5, 0.6) 52%, rgba(5, 5, 5, 0.12) 76%, rgba(5, 5, 5, 0.12) 100%);
+    pointer-events: none;
+  }
+  .hero__line { display: none; }
+
+  .hero__content {
+    max-width: none;
+    justify-content: flex-end;
+    padding-bottom: 40px;
+  }
+  .hero__title { font-size: clamp(26px, 8.4vw, 56px); }
+
+  /* зноска в один рядок: дрібніше і без риски */
+  .hero__eyebrow {
+    margin-bottom: 16px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .hero__eyebrow::before { display: none; }
+  .hero__heading { padding-bottom: 18px; margin-bottom: 20px; }
+  .hero__text { margin-bottom: 26px; }
+
+  /* Про нас: текст унизу екрана, кадр над ним лишається світлим */
+  .about__step {
+    align-items: flex-end;
+    min-height: 110vh;
+    min-height: 110svh;
+    padding-bottom: 7vh;
+  }
+  .about__shade {
+    background:
+      linear-gradient(180deg, var(--black) 0%, rgba(5, 5, 5, 0) 14%),
+      linear-gradient(0deg, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.75) 34%, rgba(5, 5, 5, 0) 62%);
+  }
+  /* шкала: лише крапки без назв, угорі праворуч над текстом */
+  .about__rail {
+    top: 18%;
+    right: 16px;
+    gap: 22px;
+    padding-right: 0;
+    transform: none;
+  }
+  .about__rail::before,
+  .about__rail::after { top: 4px; bottom: 4px; }
+  .about__rail span,
+  .about__rail b { display: none; }
+  .about__rail li { width: 7px; height: 7px; }
+  .about__rail li::after { right: 0; }
+  .about__place { display: none; }
+  .about__num { margin-bottom: 4px; font-size: 42px; }
+  .about__eyebrow { margin-bottom: 14px; font-size: 11px; letter-spacing: 0.16em; }
+
+  /* Послуги: зверху портрет на всю ширину, під ним заголовок і прайс */
+  .services__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .services__photo { grid-column: 1; grid-row: 1; aspect-ratio: 1 / 1; }
+  .services__photo img {
+    inset: 0;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 70%, transparent 100%);
+  }
+  .services__eyebrow { margin-bottom: 12px; font-size: 11px; letter-spacing: 0.16em; }
+  .services__title { font-size: clamp(28px, 8vw, 44px); }
+  .services__menu { grid-column: 1; grid-row: 2; margin-top: -12vw; padding: 0 var(--pad-x) 72px; }
+  .services__label { gap: 10px; font-size: 10px; letter-spacing: 0.16em; white-space: nowrap; }
+  .services__label span { gap: 10px; }
+  .services__row { padding: 16px 0; column-gap: 14px; }
+  .services__name { font-size: 16px; }
+  .services__price { min-width: 0; font-size: 24px; }
+  .about__title { font-size: clamp(28px, 8vw, 44px); margin-bottom: 16px; }
+  .about__text { font-size: 15px; line-height: 1.6; }
+  .about__actions { margin-top: 24px; }
+}
+
+/* вузький телефон: кнопки одна під одною на всю ширину */
+@media (max-width: 480px) {
+  .hero__actions { flex-direction: column; align-self: stretch; }
+  /* у «Про нас» кнопки в один рядок: блок нижчий, і над ним видно крісло */
+  .about__actions { flex-wrap: nowrap; gap: 10px; }
+  .about__actions a {
+    flex: 1 1 0;
+    padding: 15px 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+  </style>
 </head>
 <body>
 
@@ -206,23 +1494,479 @@
               <span>чекає на вас</span>
             </h3>
             <p class="about__text">
-              Тиша, тепле світло і майстер, який знає свою справу. Залишилось обрати зручний час.
+              Тиша, тепле світло і майстер, який знає свою справу. Залишилось обрати послугу.
             </p>
+            <!-- кнопки «Записатися» й «Наші майстри» вже є в hero і в хедері — тут ведемо далі, до прайсу -->
             <div class="about__actions">
-              <a class="btn-gold" href="#booking">
-                Записатися
+              <a class="btn-ghost" href="#services">
+                Послуги й ціни
                 <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a class="btn-ghost" href="#barbers">Наші майстри</a>
             </div>
           </div>
         </article>
       </div>
     </section>
+
+    <!-- Послуги й ціни: секція на весь екран. Ліворуч портрет на всю висоту,
+         притиснутий до краю; праворуч заголовок і прайс.
+         Рядок прайсу — посилання на запис. -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__inner">
+        <figure class="services__photo">
+          <img src="img/services-portrait.webp?v=1"
+               alt="Чоловік у профіль: коротка стрижка з фейдом і доглянута борода"
+               width="1200" height="1500" loading="lazy" decoding="async">
+        </figure>
+
+        <!-- права половина: заголовок і прайс одним блоком -->
+        <div class="services__menu">
+          <header class="services__head">
+            <p class="services__eyebrow">Послуги</p>
+            <h2 class="services__title" id="services-title"><span>Ціни без сюрпризів</span></h2>
+          </header>
+          <p class="services__label"><span>Стрижки · Борода · Гоління</span></p>
+          <ul class="services__list">
+          <li class="services__item">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Чоловіча стрижка</span>
+              <span class="services__time">60 хв</span>
+              <span class="services__price">650&nbsp;₴</span>
+            </a>
+          </li>
+          <li class="services__item">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Фейд</span>
+              <span class="services__time">60 хв</span>
+              <span class="services__price">750&nbsp;₴</span>
+            </a>
+          </li>
+          <li class="services__item">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Дитяча стрижка</span>
+              <span class="services__time">45 хв</span>
+              <span class="services__price">500&nbsp;₴</span>
+            </a>
+          </li>
+          <li class="services__item">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Моделювання бороди</span>
+              <span class="services__time">40 хв</span>
+              <span class="services__price">450&nbsp;₴</span>
+            </a>
+          </li>
+          <li class="services__item">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Королівське гоління</span>
+              <span class="services__time">50 хв</span>
+              <span class="services__price">650&nbsp;₴</span>
+            </a>
+          </li>
+          <li class="services__item services__item--featured">
+            <a class="services__row" href="#booking">
+              <span class="services__name">Стрижка + борода</span>
+              <span class="services__tag">Найчастіше обирають</span>
+              <span class="services__time">90 хв</span>
+              <span class="services__price">1 000&nbsp;₴</span>
+            </a>
+          </li>
+          </ul>
+          <p class="services__note">
+            Ціну майстер підтвердить ще до того, як візьме ножиці, і після стрижки вона не зміниться.
+            Тривалість орієнтовна.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script src="js/menu.js?v=1" defer></script>
-  <script src="js/hero-video.js?v=3" defer></script>
-  <script src="js/about-walk.js?v=4" defer></script>
+  <!-- Мобільне меню: бургер → шторка (раніше js/menu.js) -->
+  <script>
+// Мобільне меню барбершопу «Двір»: бургер → діагональна шторка.
+(function () {
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('site-menu');
+  if (!burger || !menu) return;
+
+  const desktop = window.matchMedia('(min-width: 1025px)');
+
+  const isOpen = () => menu.classList.contains('is-open');
+
+  function setOpen(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    menu.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    menu.inert = !open;
+
+    if (open) {
+      menu.querySelector('a').focus({ preventScroll: true });
+    } else if (menu.contains(document.activeElement)) {
+      burger.focus({ preventScroll: true });
+    }
+  }
+
+  burger.addEventListener('click', () => setOpen(!isOpen()));
+
+  // клік по пункту — закриваємо меню, далі браузер сам прокручує до блоку
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+
+    if (e.key === 'Escape') {
+      setOpen(false);
+      return;
+    }
+
+    // Tab ходить по колу: хрестик → пункти меню → кнопка → хрестик
+    if (e.key === 'Tab') {
+      const items = [burger, ...menu.querySelectorAll('a')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // повернули планшет або розтягнули вікно до десктопа — закриваємо меню
+  desktop.addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false);
+  });
+})();
+  </script>
+  <!-- Хедер, що з'являється при прокрутці вгору (раніше js/header.js) -->
+  <script>
+// Хедер барбершопу «Двір»: нагорі сторінки він прозорий і стоїть над hero.
+// Коли сторінку прогорнули нижче, він «прилипає» до верху екрана, але схований:
+// гортаєш униз — не заважає, трохи вгору — виїжджає згори на темному тлі.
+(function () {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  // нижче цієї межі хедер уже не видно на своєму місці — можна робити його «липким»
+  const stickFrom = () => bar.offsetHeight + 40;
+
+  function stick() {
+    // вмикаємо без анімації: схований хедер не має «виїжджати» вгору у кадрі
+    bar.classList.add('topbar--sticky', 'topbar--instant');
+    void bar.offsetHeight;
+    requestAnimationFrame(() => bar.classList.remove('topbar--instant'));
+  }
+
+  function update() {
+    ticking = false;
+    const y = window.scrollY;
+
+    // відкрите мобільне меню керує хедером саме (js/menu.js)
+    if (document.body.classList.contains('menu-open')) {
+      lastY = y;
+      return;
+    }
+
+    if (y <= 4) {
+      // знову нагорі: звичайний прозорий хедер над hero
+      bar.classList.remove('topbar--sticky', 'is-shown');
+    } else if (y > stickFrom()) {
+      if (!bar.classList.contains('topbar--sticky')) stick();
+      const dy = y - lastY;
+      if (dy < -4) bar.classList.add('is-shown');        // гортаємо вгору — показати
+      else if (dy > 4) bar.classList.remove('is-shown'); // униз — сховати
+    }
+    lastY = y;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+
+  update();
+})();
+  </script>
+  <!-- Відео в hero (раніше js/hero-video.js) -->
+  <script>
+// Фонове відео в hero: грає один раз, а в кінці плавно змінюється
+// на чітке фото останнього кадру (зупинений кадр відео виглядає розмитим).
+(function () {
+  const media = document.querySelector('.hero__media');
+  const video = media && media.querySelector('video');
+  if (!video) return;
+
+  const showStill = () => media.classList.add('is-ended');
+
+  // Людям, які вимкнули анімації в системі, відео не граємо —
+  // одразу показуємо фото з готовою стрижкою.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.preload = 'none';
+    showStill();
+    return;
+  }
+
+  video.addEventListener('ended', showStill);
+
+  // Hero прокрутили — ставимо відео на паузу, повернулися — граємо далі.
+  // Коли відео вже дограло, лишається фото останнього кадру.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (video.ended) return;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }).observe(video);
+  }
+})();
+  </script>
+  <!-- «Про нас»: прогулянка під прокрутку (раніше js/about-walk.js) -->
+  <script>
+// Про нас: прогулянка від вулиці до крісла майстра, яка рухається разом із прокруткою.
+// Відео розкладене на кадри (video/walk/frames). Скрипт рахує, яку частину секції вже прогорнули,
+// і малює відповідний кадр на canvas. Завжди малюється рівно один цілий кадр, без
+// напівпрозорого змішування сусідніх (воно давало «двоїння»). Кадри прив'язані до зупинок:
+// коли зупинка з текстом посеред екрана, на полотні саме її кадр (data-frame), а після
+// останньої зупинки камера стоїть на фінальному, найчіткішому кадрі.
+(function () {
+  const section = document.querySelector('.about');
+  if (!section) return;
+
+  const sticky = section.querySelector('.about__sticky');
+  const canvas = section.querySelector('.about__canvas');
+  const poster = section.querySelector('.about__poster');
+  const portraitSource = section.querySelector('.about__sticky source');
+  const steps = Array.from(section.querySelectorAll('.about__step'));
+  const rail = section.querySelector('.about__rail');
+  const railItems = rail ? Array.from(rail.children) : [];
+
+  const COUNT = Number(section.dataset.frames) || 0;
+  const PATH = section.dataset.path || '';
+  const VER = section.dataset.v || '1';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const portraitMq = window.matchMedia('(orientation: portrait)');
+  const frameUrl = (set, i) => `${PATH}${set}-${String(i).padStart(3, '0')}.webp?v=${VER}`;
+
+  section.classList.add('about--js');
+
+  // шкала праворуч: поточна зупинка світиться, пройдені — золоті
+  function setRail(index) {
+    if (!rail) return;
+    railItems.forEach((li, k) => {
+      li.classList.toggle('is-active', k === index);
+      li.classList.toggle('is-done', k < index);
+    });
+    const last = Math.max(railItems.length - 1, 1);
+    rail.style.setProperty('--rail', String(Math.max(index, 0) / last));
+  }
+
+  // Зупинки: картка з текстом проявляється, коли зупинка проходить середину екрана
+  const stepIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle('is-active', e.isIntersecting);
+      if (e.isIntersecting) setRail(steps.indexOf(e.target));
+      // над першою зупинкою (ще на вулиці) шкала порожня
+      else if (e.target === steps[0] && e.boundingClientRect.top > 0) setRail(-1);
+      // без анімацій замість руху показуємо один кадр на кожну зупинку
+      if (reduce && e.isIntersecting && poster && COUNT) {
+        const i = Number(e.target.dataset.frame) || 0;
+        if (portraitSource) portraitSource.srcset = frameUrl('m', i);
+        poster.src = frameUrl('d', i);
+      }
+    }
+  }, { rootMargin: '-40% 0px -40% 0px' });
+  steps.forEach((s) => stepIo.observe(s));
+
+  if (reduce || !COUNT || !canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+
+  let set = portraitMq.matches ? 'm' : 'd';
+  let frames = [];          // завантажені кадри поточного набору (Image або undefined)
+  let target = 0;           // кадр, до якого веде прокрутка (дробовий)
+  let current = 0;          // кадр, який зараз на екрані (плавно наздоганяє target)
+  let raf = 0;
+  let started = false;
+  let anchors = [];         // [частка прокрутки, кадр]: старт секції і центри зупинок 2–4
+
+  // де в секції опиняється центр кожної зупинки — туди ставимо її кадр
+  function measure() {
+    const total = section.offsetHeight - window.innerHeight;
+    const top = section.getBoundingClientRect().top;
+    anchors = [[0, 0]];
+    steps.slice(1).forEach((st) => {
+      const r = st.getBoundingClientRect();
+      const at = (r.top - top + r.height / 2 - window.innerHeight / 2) / total;
+      const f = Math.min(COUNT - 1, Number(st.dataset.frame) || 0);
+      if (at > anchors[anchors.length - 1][0]) anchors.push([at, f]);
+    });
+  }
+
+  // частка прокрутки → кадр: прямі відрізки між опорами, після останньої — стоїмо
+  function frameAt(p) {
+    for (let k = 1; k < anchors.length; k++) {
+      const [p1, f1] = anchors[k];
+      if (p <= p1) {
+        const [p0, f0] = anchors[k - 1];
+        return f0 + (f1 - f0) * ((p - p0) / (p1 - p0));
+      }
+    }
+    return anchors[anchors.length - 1][1];
+  }
+
+  // Завантаження: спершу кожен 16-й кадр, потім 8-й, 4-й… — щоб уже на початку
+  // весь шлях мав хоч грубі кадри, а деталі догружалися поступово.
+  function loadSet(name) {
+    const list = new Array(COUNT);
+    frames = list;
+    const order = [];
+    const seen = new Set();
+    for (const step of [16, 8, 4, 2, 1]) {
+      for (let i = 0; i < COUNT; i += step) {
+        if (!seen.has(i)) { seen.add(i); order.push(i); }
+      }
+    }
+    if (!seen.has(COUNT - 1)) order.push(COUNT - 1);
+
+    let next = 0;
+    const worker = () => {
+      if (frames !== list || next >= order.length) return;
+      const i = order[next++];
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = frameUrl(name, i);
+      img.decode()
+        .then(() => {
+          if (frames !== list) return;
+          list[i] = img;
+          requestDraw(true);
+        })
+        .catch(() => {})
+        .finally(worker);
+    };
+    for (let k = 0; k < 6; k++) worker();   // 6 запитів паралельно
+  }
+
+  // найближчий уже завантажений кадр (якщо потрібного ще немає)
+  function nearest(i) {
+    if (frames[i]) return frames[i];
+    for (let d = 1; d < COUNT; d++) {
+      if (frames[i - d]) return frames[i - d];
+      if (frames[i + d]) return frames[i + d];
+    }
+    return null;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    measure();
+    onScroll();
+    const wanted = portraitMq.matches ? 'm' : 'd';
+    if (started && wanted !== set) {
+      set = wanted;
+      loadSet(set);
+    }
+    requestDraw(true);
+  }
+
+  // малюємо кадр «як cover»: заповнює весь екран, зайве обрізається по краях
+  function cover(img, alpha) {
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * s;
+    const h = img.naturalHeight * s;
+    ctx.globalAlpha = alpha;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+
+  let drawn = null;
+  function draw() {
+    const img = nearest(Math.round(current));
+    if (!img) return;
+    if (img !== drawn || canvas.dataset.size !== `${canvas.width}x${canvas.height}`) {
+      cover(img, 1);
+      drawn = img;
+      canvas.dataset.size = `${canvas.width}x${canvas.height}`;
+    }
+    if (!sticky.classList.contains('is-ready')) sticky.classList.add('is-ready');
+  }
+
+  function progress() {
+    const r = section.getBoundingClientRect();
+    const total = section.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  function tick() {
+    // кадр плавно «доїжджає» до потрібного: прокрутка коліщатком не дає ривків
+    current += (target - current) * 0.2;
+    if (Math.abs(target - current) < 0.3) current = target;
+    draw();
+    raf = current !== target ? requestAnimationFrame(tick) : 0;
+  }
+
+  function requestDraw(force) {
+    if (force && !raf) {
+      draw();
+      return;
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function onScroll() {
+    const p = progress();
+    sticky.style.setProperty('--p', p.toFixed(4));
+    target = Math.round(frameAt(p));
+    requestDraw(false);
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    measure();
+    resize();
+    loadSet(set);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', resize);
+    portraitMq.addEventListener('change', resize);
+  }
+
+  // кадри вантажимо, лише коли секція вже близько (за екран до неї)
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        near.disconnect();
+        start();
+      }
+    }, { rootMargin: '100% 0px' });
+    near.observe(section);
+  } else {
+    start();
+  }
+})();
+  </script>
 </body>
 </html>
