@@ -1153,6 +1153,224 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   .services__note { font-size: 13px; }
 }
 
+/* ===== Майстри ===== */
+
+.barbers {
+  padding: clamp(88px, 10vw, 150px) var(--pad-x) clamp(88px, 10vw, 150px);
+}
+
+/* шапка — як у «Про нас» і «Послугах»: назва розділу з рискою і H2 */
+.barbers__head {
+  margin: 0 0 clamp(40px, 5vw, 72px);
+}
+.barbers__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.barbers__eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+.barbers__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 60px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+.barbers__title span {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.barbers__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 36px);
+}
+
+/* картка без рамки й фону: усе лежить просто на чорному */
+.barber { position: relative; }
+
+/* високий портрет 4:5; краї тануть у чорне, знизу — найсильніше, бо туди лягає ім'я */
+.barber__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 58%, transparent 96%),
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 12%, #000 58%, transparent 96%),
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+/* фото в 1.7 раза ширше за картку і зсунуте так, щоб обличчя (--fxn, --fyn) стояло
+   по центру ширини і на 28% висоти. 108.8% = 1.7 × (4/5 фото) / (5/4 картки).
+   Фон навколо обличчя приглушений, щоб полиці й лампи не відволікали */
+.barber__photo img {
+  position: absolute;
+  display: block;
+  width: 170%;
+  max-width: none;
+  height: auto;
+  left: calc(50% - var(--fxn, 0.5) * 170%);
+  top: calc(28% - var(--fyn, 0.3) * 108.8%);
+  transform-origin: calc(var(--fxn, 0.5) * 100%) calc(var(--fyn, 0.3) * 100%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at calc(var(--fxn, 0.5) * 100%) calc(var(--fyn, 0.3) * 100% + 6%), #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 60% at calc(var(--fxn, 0.5) * 100%) calc(var(--fyn, 0.3) * 100% + 6%), #000 45%, transparent 100%);
+}
+
+/* текст під фото: ім'я заходить на низ портрета */
+.barber__info {
+  position: relative;
+  margin-top: -18%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.barber__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 2.8vw, 46px);
+  line-height: 1.05;
+}
+.barber__name span {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* роль разом із маленьким золотим знаком інструмента */
+.barber__role-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.barber__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gold-fill);
+}
+.barber__badge svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #1d160a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.barber__role {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.barber__text {
+  margin: 0;
+  max-width: 30em;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(244, 241, 234, 0.72);
+}
+
+/* посилання на запис саме до цього майстра */
+.barber__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(220, 189, 124, 0.4);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.25s, border-color 0.25s;
+}
+.barber__link svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+.barber__link:hover,
+.barber__link:focus-visible { color: #f0dcaa; border-color: currentColor; }
+.barber__link:hover svg,
+.barber__link:focus-visible svg { transform: translateX(4px); }
+
+/* --- наведення: фото наближається, золотий відблиск, тряска знака ---
+   Відблиск іде рівномірно 1.4 с; знак струшується з 0.78 с, коли смуга проходить біля нього.
+   На телефоні відблиск і тряска запускаються самі, коли картка на екрані (клас is-awake) */
+.barber:hover .barber__photo img,
+.barber:focus-within .barber__photo img { transform: scale(1.08); }
+
+.barber__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(240, 220, 170, 0) 42%, rgba(240, 220, 170, 0.45) 50%, rgba(240, 220, 170, 0) 58%);
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.barber:hover .barber__shine,
+.barber:focus-within .barber__shine,
+.barber.is-awake .barber__shine { animation: barber-shine 1.4s linear forwards; }
+@keyframes barber-shine {
+  0%   { background-position: 150% 0; opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { background-position: -50% 0; opacity: 0; }
+}
+
+.barber:hover .barber__badge,
+.barber:focus-within .barber__badge,
+.barber.is-awake .barber__badge { animation: badge-shake 0.5s 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes badge-shake {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: translateX(-3px) rotate(-14deg); }
+  30% { transform: translateX(3px) rotate(11deg); }
+  45% { transform: translateX(-2px) rotate(-8deg); }
+  60% { transform: translateX(2px) rotate(5deg); }
+  75% { transform: translateX(-1px) rotate(-2deg); }
+}
+
 /* ===== Адаптив ===== */
 
 @media (max-width: 1100px) {
@@ -1274,6 +1492,27 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 }
 
 /* вузький телефон: кнопки одна під одною на всю ширину */
+/* планшет і телефон: картки майстрів гортаються пальцем убік, одна майже на весь екран */
+@media (max-width: 860px) {
+  .barbers { padding-left: 0; padding-right: 0; }
+  .barbers__head { padding: 0 var(--pad-x); }
+  .barbers__eyebrow { margin-bottom: 12px; font-size: 11px; letter-spacing: 0.16em; }
+  .barbers__title { font-size: clamp(28px, 8vw, 44px); }
+  .barbers__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 380px);
+    gap: 14px;
+    padding: 0 var(--pad-x) 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad-x);
+    scrollbar-width: none;
+  }
+  .barbers__list::-webkit-scrollbar { display: none; }
+  .barber { scroll-snap-align: start; }
+}
+
 @media (max-width: 480px) {
   .hero__actions { flex-direction: column; align-self: stretch; }
   /* у «Про нас» кнопки в один рядок: блок нижчий, і над ним видно крісло */
@@ -1576,6 +1815,81 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             Тривалість орієнтовна.
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- Майстри (варіант Б): три колонки без рамок і «коробок». Високий портрет тане
+         донизу в чорне, ім'я лягає на низ фото, текст ліворуч, маленький золотий знак
+         інструмента поруч із роллю. При наведенні фото наближається до обличчя, по ньому
+         пробігає золотий відблиск, і в мить, коли смуга проходить, знак струшується;
+         на телефоні це відбувається само, коли картка з'являється на екрані.
+         --fxn/--fyn — де обличчя на фото (частки): так обличчя стоїть по центру картки. -->
+    <section class="barbers" id="barbers" aria-labelledby="barbers-title">
+      <header class="barbers__head">
+        <p class="barbers__eyebrow">Майстри</p>
+        <h2 class="barbers__title" id="barbers-title"><span>Троє майстрів одного двору</span></h2>
+      </header>
+      <div class="barbers__list">
+        <article class="barber barber--razor" style="--fxn: .38; --fyn: .29;">
+          <figure class="barber__photo">
+            <img src="img/barber-ostap.webp?v=2" alt="Остап, майстер барбершопу «Двір»"
+                 width="1400" height="1120" loading="lazy" decoding="async">
+            <span class="barber__shine" aria-hidden="true"></span>
+          </figure>
+          <div class="barber__info">
+            <h3 class="barber__name"><span>Остап</span></h3>
+            <div class="barber__role-row">
+              <span class="barber__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20 14.5 9.5l3 3L8 20H4Z"/><path d="m14.5 9.5 4-4a2.1 2.1 0 0 1 3 3l-4 4"/></svg>
+              </span>
+              <p class="barber__role">Засновник · класика й гоління</p>
+            </div>
+            <p class="barber__text">Стрижки ножицями й королівське гоління небезпечною бритвою. Той самий, з якого почався «Двір».</p>
+            <a class="barber__link" href="#booking">Записатися до Остапа
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="barber barber--clipper" style="--fxn: .46; --fyn: .295;">
+          <figure class="barber__photo">
+            <img src="img/barber-marko.webp?v=2" alt="Марко, майстер барбершопу «Двір»"
+                 width="1400" height="1120" loading="lazy" decoding="async">
+            <span class="barber__shine" aria-hidden="true"></span>
+          </figure>
+          <div class="barber__info">
+            <h3 class="barber__name"><span>Марко</span></h3>
+            <div class="barber__role-row">
+              <span class="barber__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="13" rx="3"/><path d="M7 5h10M9.5 5v3M12 5v3M14.5 5v3M10 13h4"/></svg>
+              </span>
+              <p class="barber__role">Фейди й сучасні стрижки</p>
+            </div>
+            <p class="barber__text">Чисті переходи від шкіри до довжини і форма, яка тримається, а не розпадається після першого миття.</p>
+            <a class="barber__link" href="#booking">Записатися до Марка
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="barber barber--scissors" style="--fxn: .335; --fyn: .27;">
+          <figure class="barber__photo">
+            <img src="img/barber-taras.webp?v=2" alt="Тарас, майстер барбершопу «Двір»"
+                 width="1400" height="1120" loading="lazy" decoding="async">
+            <span class="barber__shine" aria-hidden="true"></span>
+          </figure>
+          <div class="barber__info">
+            <h3 class="barber__name"><span>Тарас</span></h3>
+            <div class="barber__role-row">
+              <span class="barber__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+              </span>
+              <p class="barber__role">Бороди й догляд</p>
+            </div>
+            <p class="barber__text">Моделює бороду під форму обличчя і підкаже, як доглядати за нею вдома, щоб вона виглядала так само.</p>
+            <a class="barber__link" href="#booking">Записатися до Тараса
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -1966,6 +2280,24 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   } else {
     start();
   }
+})();
+  </script>
+  <!-- «Майстри»: на телефоні (без наведення) знак струшується, а фото блищить, коли картка з'являється на екрані -->
+  <script>
+(function () {
+  const cards = document.querySelectorAll('.barber');
+  if (!cards.length || window.matchMedia('(hover: hover)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-awake');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.6 });
+  cards.forEach((c) => io.observe(c));
 })();
   </script>
 </body>
