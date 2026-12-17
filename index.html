@@ -54,11 +54,157 @@
   </script>
 
   <!-- Meta Pixel: вставити тут, якщо знадобиться реклама в Instagram / Facebook -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <!-- Шрифти з власного сервера (WOFF2). Основні файли — кирилиця обох шрифтів — вантажимо одразу -->
+  <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/yeseva-one-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Усі стилі сайту (раніше css/style.css) -->
   <style>
+/* ===== Шрифти (власний сервер, font-display: swap) ===== */
+/* Montserrat · cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* Montserrat · cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Montserrat · latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Montserrat · latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Montserrat · cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* Montserrat · cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Montserrat · latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Montserrat · latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Montserrat · cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* Montserrat · cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/montserrat-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Montserrat · latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Montserrat · latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Yeseva One · cyrillic-ext */
+@font-face {
+  font-family: 'Yeseva One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/yeseva-one-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* Yeseva One · cyrillic */
+@font-face {
+  font-family: 'Yeseva One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/yeseva-one-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Yeseva One · latin-ext */
+@font-face {
+  font-family: 'Yeseva One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/yeseva-one-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Yeseva One · latin */
+@font-face {
+  font-family: 'Yeseva One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/yeseva-one-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ===== Барбершоп «Двір» ===== */
 
 /* Зсув діагоналі для анімації появи: 0% — смуга на своєму місці */
@@ -1132,7 +1278,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.45);
+  color: rgba(244, 241, 234, 0.58);
 }
 .services__tag {
   grid-column: 1;
@@ -1575,7 +1721,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   padding: 6px 14px;
   border: 2px solid var(--gold);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1768,7 +1914,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   field-sizing: content;
 }
 .field input::placeholder,
-.field textarea::placeholder { color: rgba(244, 241, 234, 0.35); }
+.field textarea::placeholder { color: rgba(244, 241, 234, 0.55); }
 .field select {
   appearance: none;
   padding-right: 28px;
@@ -1943,7 +2089,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     flex-basis: 100%;
     margin-left: 42px;
     font-size: 12px;
-    color: rgba(244, 241, 234, 0.45);
+    color: rgba(244, 241, 234, 0.58);
   }
   .field selectedcontent .opt__ava { width: 24px; height: 24px; }
   .field selectedcontent .opt__ava--any { font-size: 11px; }
@@ -1969,7 +2115,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   cursor: pointer;
   transition: border-color 0.25s, background-color 0.25s;
 }
-.date-btn.is-empty { color: rgba(244, 241, 234, 0.4); }
+.date-btn.is-empty { color: rgba(244, 241, 234, 0.55); }
 .date-btn:hover { border-bottom-color: rgba(220, 189, 124, 0.45); }
 .date-btn:focus-visible,
 .date-btn[aria-expanded="true"] { outline: none; border-bottom-color: var(--gold); }
@@ -2574,7 +2720,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 .ft__bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
   margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid rgba(220, 189, 124, 0.14);
-  font-size: 13px; color: rgba(244, 241, 234, 0.42);
+  font-size: 13px; color: rgba(244, 241, 234, 0.58);
 }
 .ft__note { margin-right: auto !important; }
 .ft__note a { text-decoration: underline; text-underline-offset: 3px; }
@@ -2678,6 +2824,104 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     width: 100%;
     max-width: 480px;
   }
+}
+
+/* ===== Питання й відповіді: тонкі золоті лінії, питання розгортаються ===== */
+.faq {
+  padding: clamp(48px, 5vw, 80px) var(--pad-x);
+}
+.faq__inner { max-width: 920px; }
+.faq__head { margin: 0 0 clamp(28px, 4vw, 48px); }
+.faq__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.faq__eyebrow::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+.faq__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 60px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+.faq__title span {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.faq__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(220, 189, 124, 0.18); }
+.faq__item { border-bottom: 1px solid rgba(220, 189, 124, 0.18); }
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding: 22px 0;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:hover { color: var(--gold); }
+.faq__q:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+/* плюс, що повертається на хрестик */
+.faq__icon { position: relative; flex: none; width: 16px; height: 16px; }
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::before { transform: rotate(45deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(135deg); }
+.faq__a {
+  max-width: 680px;
+  margin: 0;
+  padding: 0 40px 24px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+/* плавне розгортання там, де браузер це вміє */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq__item::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.35s allow-discrete;
+  }
+  .faq__item[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon::before, .faq__icon::after, .faq__item::details-content { transition: none; }
+}
+@media (max-width: 860px) {
+  .faq__eyebrow { font-size: 12px; }
+  .faq__q { padding: 18px 0; }
+  .faq__a { padding-right: 0; }
 }
   </style>
 </head>
@@ -3191,6 +3435,54 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
       </div>
     </section>
+
+    <!-- Питання й відповіді: короткі прямі відповіді для людей і ШІ-помічників (лише факти з сайту) -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <header class="faq__head">
+          <p class="faq__eyebrow">Питання й відповіді</p>
+          <h2 class="faq__title" id="faq-title"><span>Часті питання</span></h2>
+        </header>
+        <ul class="faq__list">
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Скільки коштує чоловіча стрижка?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Чоловіча стрижка — 650&nbsp;₴, фейд — 750&nbsp;₴, стрижка з бородою — 1&nbsp;000&nbsp;₴. Ціну майстер називає до початку, і після стрижки вона не змінюється.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Скільки триває стрижка?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Близько години. Стрижка з бородою займає півтори години, борода окремо — 40 хвилин.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Що таке фейд?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Стрижка з плавним переходом від майже нуля на скронях і потилиці до довжини зверху. Її робить Марко, триває 60 хвилин, коштує 750&nbsp;₴.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Чи стрижете дітей?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Так. Дитяча стрижка триває 45 хвилин і коштує 500&nbsp;₴.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Як записатися?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Через форму на сайті: оберіть послугу, майстра, дату й час. Майстер передзвонить і підтвердить запис.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq__item">
+              <summary class="faq__q">Як вас знайти?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p class="faq__a">Підзамче, вул. Опришківська, 7: вхід через арку, двір праворуч. Працюємо щодня з 10:00 до 21:00, останній запис о 20:00.</p>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
     <!-- Футер: лого, опис і соцмережі, сайт, послуги, контакти. Соцмережі — іконки без посилань (справжніх акаунтів немає) -->
@@ -3232,7 +3524,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </div>
       </div>
       <div class="ft__bar">
-        <p>© 2026 Барбершоп «Двір» · Львів, Підзамче</p>
+        <p>© <span data-year>2026</span> Барбершоп «Двір» · Львів, Підзамче</p>
         <p class="ft__note">Навчальний проєкт: барбершоп вигаданий · <a href="privacy.html">Політика конфіденційності</a></p>
         <!-- «Нагору»: при наведенні золоте кільце обводиться, а стрілка «прокручується»;
              при натисканні стрілка злітає, лишаючи золотий слід, і сторінка плавно їде вгору -->
@@ -4119,6 +4411,10 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     }, 320);
   });
 })();
+  </script>
+  <!-- Рік у футері оновлюється сам -->
+  <script>
+    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   </script>
 </body>
 </html>
