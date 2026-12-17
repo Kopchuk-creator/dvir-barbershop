@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сторінку не знайдено — барбершоп «Двір»</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050505">
+  <!-- шляхи від кореня сайту: GitHub Pages показує цю сторінку за будь-якою неіснуючою адресою -->
+  <link rel="icon" href="/dvir-barbershop/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/dvir-barbershop/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 40px clamp(20px, 4.4vw, 72px);
+      background: #050505;
+      color: #f4f1ea;
+      font-family: "Montserrat", system-ui, sans-serif;
+      text-align: center;
+    }
+    .wrap { max-width: 520px; }
+    .logo { display: inline-block; margin-bottom: 28px; }
+    .code {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #dcbd7c;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: "Yeseva One", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.1;
+      background: linear-gradient(180deg, #f0dcaa 0%, #dcbd7c 55%, #bf9a5a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p { margin: 0 0 32px; font-size: 16px; line-height: 1.6; color: #d9d4c9; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 16px 34px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #e4c88c 0%, #c9a463 100%);
+      color: #1d160a;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:focus-visible, .logo:focus-visible { outline: 2px solid #dcbd7c; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="logo" href="/dvir-barbershop/" aria-label="Барбершоп «Двір», на головну">
+      <img src="/dvir-barbershop/favicon.svg" alt="" width="64" height="64">
+    </a>
+    <p class="code">Помилка 404</p>
+    <h1>Такої сторінки немає</h1>
+    <p>Можливо, посилання застаріло або в адресі помилка. Усе потрібне — на головній: ціни, майстри й запис.</p>
+    <a class="btn" href="/dvir-barbershop/">На головну</a>
+  </main>
+</body>
+</html>

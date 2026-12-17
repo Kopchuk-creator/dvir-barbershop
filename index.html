@@ -3,8 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Барбершоп «Двір» — стрижки у Львові, Підзамче</title>
-  <meta name="description" content="Барбершоп «Двір» у Львові, через арку на Підзамчі. Стрижки, фейд, борода і гоління небезпечною бритвою. Онлайн-запис без черги.">
+  <title>Барбершоп у Львові на Підзамчі: стрижка від 650 ₴ | «Двір»</title>
+  <meta name="description" content="Барбершоп «Двір» на Підзамчі у Львові: чоловіча стрижка 650 ₴, фейд 750 ₴, борода 450 ₴. Запис онлайн на конкретну годину, без черги. Щодня 10:00–21:00.">
+  <link rel="canonical" href="https://kopchuk-creator.github.io/dvir-barbershop/">
+  <meta name="theme-color" content="#050505">
+
+  <!-- Прев'ю посилання в месенджерах і соцмережах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Барбершоп «Двір»">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://kopchuk-creator.github.io/dvir-barbershop/">
+  <meta property="og:title" content="Барбершоп у Львові на Підзамчі — «Двір»">
+  <meta property="og:description" content="Чоловіча стрижка 650 ₴, фейд 750 ₴, борода 450 ₴. Запис онлайн на конкретну годину, без черги.">
+  <meta property="og:image" content="https://kopchuk-creator.github.io/dvir-barbershop/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Хлопець після стрижки в кріслі барбершопу «Двір»">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Іконки сайту -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Заставка відео першого екрана — найперша картинка, яку бачить людина -->
+  <link rel="preload" as="image" href="img/hero-poster.webp?v=1" fetchpriority="high">
+
+  <!-- TODO: мікророзмітка Schema.org (HairSalon) у форматі JSON-LD — додати лише з реальними даними
+       клієнта: назва, адреса, телефон, графік, координати. Зараз барбершоп навчальний, дані вигадані. -->
+
+  <!-- GA4: вставити тег тут -->
+  <!-- Meta Pixel: вставити тут -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -2096,6 +2124,9 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   color: #e2a48f;
 }
 .booking__submit { margin-top: 28px; }
+.booking__consent { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(244, 241, 234, 0.6); }
+.booking__consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.booking__consent a:hover { color: var(--gold); }
 .booking__done .booking__form-sub { margin-bottom: 26px; }
 
 /* ===== Адаптив ===== */
@@ -2524,6 +2555,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   font-size: 13px; color: rgba(244, 241, 234, 0.42);
 }
 .ft__note { margin-right: auto !important; }
+.ft__note a { text-decoration: underline; text-underline-offset: 3px; }
+.ft__note a:hover { color: var(--gold); }
 .ft__up {
   display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
@@ -2589,6 +2622,41 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   .ft-a__grid { grid-template-columns: minmax(0, 1fr); }
   .ft__note { margin-right: 0 !important; }
 }
+
+/* ===================== Телефон і планшет: зручність пальцем і читабельність =====================
+   Лише до 960px — комп'ютерна версія не змінюється */
+@media (max-width: 960px) {
+  /* 16px у полях — інакше iPhone сам збільшує сторінку, коли натискаєш у поле */
+  .field input,
+  .field select,
+  .field textarea { font-size: 16px; }
+  .field__label { font-size: 12px; }
+  /* віконця часу, стрілки календаря, посилання й кружечки — не менше 44px під палець */
+  .slot span { padding: 13px 14px; }
+  .cal__nav { width: 44px; height: 44px; }
+  .cal__week { font-size: 12px; }
+  .barber__link { min-height: 44px; margin-top: 0; padding: 12px 0; }
+  .ft__links { gap: 0; }
+  .ft__links a { display: inline-block; padding: 12px 0; }
+  .ft__soc-i { width: 44px; height: 44px; }
+}
+@media (max-width: 860px) {
+  /* надписи над заголовками — не дрібніші за 12px */
+  .hero__eyebrow,
+  .about__eyebrow,
+  .services__eyebrow,
+  .barbers__eyebrow,
+  .booking__eyebrow,
+  .about__cue { font-size: 12px; }
+  .services__label { font-size: 11px; letter-spacing: 0.12em; }
+  /* кнопки першого екрана завжди однакові: у рядку — рівні половини, при переносі — обидві на всю ширину */
+  .hero__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    width: 100%;
+    max-width: 480px;
+  }
+}
   </style>
 </head>
 <body>
@@ -2627,7 +2695,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <a href="#contacts">Як знайти</a>
     </nav>
 
-    <a class="btn-gold btn-gold--sm topbar__cta" href="#booking">Записатися</a>
+    <a class="btn-gold btn-gold--sm topbar__cta" href="#booking">Обрати час</a>
 
     <!-- бургер: видно лише на планшеті й телефоні -->
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Відкрити меню">
@@ -2644,7 +2712,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <li><a href="#contacts"><span class="menu__num">04</span><span class="menu__text">Як знайти</span></a></li>
     </ol>
     <div class="menu__footer">
-      <a class="btn-gold" href="#booking">Записатися</a>
+      <a class="btn-gold" href="#booking">Обрати час</a>
       <!-- [дані клієнта]: точна адреса і графік -->
       <p class="menu__meta">Львів, Підзамче · вхід через арку</p>
     </div>
@@ -2659,17 +2727,23 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         <!-- Фонове відео: барбер укладає стрижку. Без звуку, без кнопок,
              грає один раз і зупиняється на останньому кадрі (готова стрижка).
              playsinline — щоб на iPhone не відкривалося на весь екран.
-             Браузер бере перше джерело, яке підходить: на широкому екрані — чітке 1080p (10,6 МБ),
-             на телефоні — легке 720p (4,5 МБ), там різниці в чіткості майже не видно. -->
-        <video class="hero__video" autoplay muted playsinline preload="auto"
-               disablepictureinpicture aria-hidden="true">
-          <source src="video/hero-1080.mp4?v=1" type="video/mp4" media="(min-width: 861px)">
-          <source src="video/hero-720.mp4?v=1" type="video/mp4">
+             Браузер бере перше джерело, яке підходить: на широкому екрані — чітке 1080p (10,3 МБ),
+             на телефоні — легке 720p (3,3 МБ), там різниці в чіткості майже не видно.
+             Звукову доріжку з файлів прибрано. poster — перший кадр (35 КБ), щоб не було чорного екрана.
+             TODO: стиснути hero-1080.mp4 до 3–5 МБ (команда ffmpeg — у списку для власника сайту). -->
+        <video class="hero__video" autoplay muted playsinline preload="metadata"
+               poster="img/hero-poster.webp?v=1" disablepictureinpicture aria-hidden="true">
+          <source src="video/hero-1080.mp4?v=2" type="video/mp4" media="(min-width: 861px)">
+          <source src="video/hero-720.mp4?v=2" type="video/mp4">
         </video>
         <!-- Останній кадр відео окремим чітким фото. Коли відео дограє,
              воно плавно змінюється на це фото (js/hero-video.js), бо зупинений кадр відео виглядає розмитим. -->
-        <img class="hero__video hero__still" src="img/hero-end.jpg?v=2" alt="" aria-hidden="true"
-             width="1920" height="1080" decoding="async" fetchpriority="low">
+        <!-- WebP: на телефоні й планшеті — 1280 px (41 КБ), на комп'ютері — 1920 px (73 КБ) -->
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/hero-end-1280.webp?v=1" type="image/webp">
+          <img class="hero__video hero__still" src="img/hero-end.webp?v=1" alt="Хлопець після чоловічої стрижки в кріслі барбершопу «Двір» у Львові, за ним барбер"
+               width="1920" height="1080" decoding="async" fetchpriority="low">
+        </picture>
       </div>
       <!-- Золота лінія по діагоналі. Координати в % ширини/висоти:
            x1 = --edge-top, x2 = --edge-bottom (див. css/style.css) -->
@@ -2680,25 +2754,25 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
       <div class="hero__content">
         <!-- коротка надпис-зноска: одразу видно, що це і де -->
-        <p class="hero__eyebrow">Барбершоп «Двір» · Львів, Підзамче</p>
+        <p class="hero__eyebrow">«Двір» · щодня 10:00–21:00</p>
         <div class="hero__heading">
           <h1 class="hero__title" id="hero-title">
-            <span>Чоловічі стрижки</span>
-            <span>і борода у Львові</span>
+            <span>Барбершоп у Львові</span>
+            <span>на Підзамчі</span>
           </h1>
         </div>
         <p class="hero__text">
-          Стрижка, яку не доведеться поправляти вдома. Фейд, класика, борода
-          і гоління небезпечною бритвою. Записуєтесь онлайн і приходите у свій час, без черги.
+          Для чоловіків і хлопців, за аркою в тихому дворі.
+          Стрижка 650&nbsp;₴, борода 450&nbsp;₴, запис онлайн без черги.
         </p>
         <!-- дві дії: «Записатися» — для тих, хто вже готовий;
              «Наші майстри» — для тих, кому спершу треба придивитися -->
         <div class="hero__actions">
           <a class="btn-gold" href="#booking">
-            Записатися
+            Обрати час
             <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-ghost" href="#barbers">Наші майстри</a>
+          <a class="btn-ghost" href="#barbers">Хто стриже</a>
         </div>
       </div>
     </section>
@@ -2708,11 +2782,11 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
          залежно від прокрутки. Блок із камерою «прилипає» до екрана, а текстові зупинки
          пропливають поверх. d-*.webp — широкий кадр, m-*.webp — вертикальний для телефона. -->
     <section class="about" id="about" aria-labelledby="about-title"
-             data-frames="181" data-path="video/walk/frames/" data-v="5">
+             data-frames="181" data-path="video/walk/frames/" data-v="6">
       <div class="about__sticky">
         <picture>
-          <source media="(orientation: portrait)" srcset="video/walk/frames/m-000.webp?v=5">
-          <img class="about__poster" src="video/walk/frames/d-000.webp?v=5" alt=""
+          <source media="(orientation: portrait)" srcset="video/walk/frames/m-000.webp?v=6">
+          <img class="about__poster" src="video/walk/frames/d-000.webp?v=6" alt="Арка старого будинку на Підзамчі у Львові, вхід у двір барбершопу"
                width="1920" height="1080" loading="lazy" decoding="async">
         </picture>
         <canvas class="about__canvas" aria-hidden="true"></canvas>
@@ -2740,8 +2814,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span>з вулиці</span>
             </h2>
             <p class="about__text">
-              І це навмисно. «Двір» сховався за аркою на Підзамчі: без вітрини
-              й вуличного шуму, лише тихий львівський двір і тепле світло у вікні.
+              І вас теж. Поки стрижетесь, ніхто не зазирає крізь вітрину,
+              за вікном тільки двір.
             </p>
           </div>
         </article>
@@ -2756,8 +2830,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             </h3>
             <!-- [дані клієнта]: справжня історія і рік відкриття -->
             <p class="about__text">
-              Остап стриг друзів у старій майстерні в цьому дворі. Друзі приводили друзів,
-              і майстерня стала барбершопом. Назва з’явилася сама собою.
+              Остап стриг друзів у старій майстерні в цьому дворі. Ті приводили своїх друзів,
+              і згодом майстерня стала барбершопом.
             </p>
           </div>
         </article>
@@ -2771,9 +2845,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span>тільки ваш</span>
             </h3>
             <p class="about__text">
-              Записуєтесь онлайн на конкретну годину, і вона ваша. Без черги й поспіху:
-              майстер має час вислухати, порадити і зробити стрижку, яку не доведеться
-              поправляти вдома.
+              Записуєтесь онлайн на конкретну годину і приходите до вільного крісла.
+              На стрижку закладено 60 хвилин, тож майстер не підганяє ні себе, ні вас.
             </p>
           </div>
         </article>
@@ -2783,16 +2856,16 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             <p class="about__num" aria-hidden="true">04</p>
             <p class="about__eyebrow">Ваше місце</p>
             <h3 class="about__title">
-              <span>Крісло вже</span>
-              <span>чекає на вас</span>
+              <span>Лишилось</span>
+              <span>обрати послугу</span>
             </h3>
             <p class="about__text">
-              Тиша, тепле світло і майстер, який знає свою справу. Залишилось обрати послугу.
+              Шість послуг, від 450 до 1&nbsp;000&nbsp;₴. Прайс одразу нижче.
             </p>
             <!-- кнопки «Записатися» й «Наші майстри» вже є в hero і в хедері — тут ведемо далі, до прайсу -->
             <div class="about__actions">
               <a class="btn-ghost" href="#services">
-                Послуги й ціни
+                Дивитися ціни
                 <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
@@ -2808,7 +2881,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <div class="services__inner">
         <figure class="services__photo">
           <img src="img/services-portrait.webp?v=1"
-               alt="Чоловік у профіль: коротка стрижка з фейдом і доглянута борода"
+               alt="Чоловік у профіль: стрижка фейд і оформлена борода"
                width="1200" height="1500" loading="lazy" decoding="async">
         </figure>
 
@@ -2816,7 +2889,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         <div class="services__menu">
           <header class="services__head">
             <p class="services__eyebrow">Послуги</p>
-            <h2 class="services__title" id="services-title"><span>Ціни без сюрпризів</span></h2>
+            <h2 class="services__title" id="services-title"><span>Ціни на стрижку</span></h2>
           </header>
           <p class="services__label"><span>Стрижки · Борода · Гоління</span></p>
           <ul class="services__list">
@@ -2864,8 +2937,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           </li>
           </ul>
           <p class="services__note">
-            Ціну майстер підтвердить ще до того, як візьме ножиці, і після стрижки вона не зміниться.
-            Тривалість орієнтовна.
+            Ціну майстер називає ще до ножиць, і після стрижки вона не зміниться.
+            Час приблизний. Щоб записатися, натисніть на послугу.
           </p>
         </div>
       </div>
@@ -2880,12 +2953,12 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     <section class="barbers" id="barbers" aria-labelledby="barbers-title">
       <header class="barbers__head">
         <p class="barbers__eyebrow">Майстри</p>
-        <h2 class="barbers__title" id="barbers-title"><span>Троє майстрів одного двору</span></h2>
+        <h2 class="barbers__title" id="barbers-title"><span>Оберіть свого барбера</span></h2>
       </header>
       <div class="barbers__list">
         <article class="barber barber--razor" style="--fxn: .38; --fyn: .29;">
           <figure class="barber__photo">
-            <img src="img/barber-ostap.webp?v=2" alt="Остап, майстер барбершопу «Двір»"
+            <img src="img/barber-ostap.webp?v=2" alt="Остап, барбер «Двору», майстер класичних стрижок і гоління бритвою"
                  width="1400" height="1120" loading="lazy" decoding="async">
             <span class="barber__shine" aria-hidden="true"></span>
             <span class="barber__sweep" aria-hidden="true"></span>
@@ -2898,7 +2971,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               </span>
               <p class="barber__role">Засновник · класика й гоління</p>
             </div>
-            <p class="barber__text">Стрижки ножицями й королівське гоління небезпечною бритвою. Той самий, з якого почався «Двір».</p>
+            <p class="barber__text">Стриже ножицями й голить небезпечною бритвою. Власне, з нього «Двір» і почався.</p>
             <a class="barber__link" href="#booking" data-master="ostap">Записатися до Остапа
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -2906,7 +2979,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </article>
         <article class="barber barber--clipper" style="--fxn: .46; --fyn: .295;">
           <figure class="barber__photo">
-            <img src="img/barber-marko.webp?v=2" alt="Марко, майстер барбершопу «Двір»"
+            <img src="img/barber-marko.webp?v=2" alt="Марко, барбер «Двору», майстер фейдів"
                  width="1400" height="1120" loading="lazy" decoding="async">
             <span class="barber__shine" aria-hidden="true"></span>
             <span class="barber__sweep" aria-hidden="true"></span>
@@ -2917,9 +2990,9 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="barber__badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="13" rx="3"/><path d="M7 5h10M9.5 5v3M12 5v3M14.5 5v3M10 13h4"/></svg>
               </span>
-              <p class="barber__role">Фейди й сучасні стрижки</p>
+              <p class="barber__role">Фейди й стрижки машинкою</p>
             </div>
-            <p class="barber__text">Чисті переходи від шкіри до довжини і форма, яка тримається, а не розпадається після першого миття.</p>
+            <p class="barber__text">Робить фейд без сходинок між шкірою й довжиною, і форма не розпадається після першого миття.</p>
             <a class="barber__link" href="#booking" data-master="marko">Записатися до Марка
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -2927,7 +3000,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </article>
         <article class="barber barber--scissors" style="--fxn: .335; --fyn: .27;">
           <figure class="barber__photo">
-            <img src="img/barber-taras.webp?v=2" alt="Тарас, майстер барбершопу «Двір»"
+            <img src="img/barber-taras.webp?v=2" alt="Тарас, барбер «Двору», майстер з моделювання бороди"
                  width="1400" height="1120" loading="lazy" decoding="async">
             <span class="barber__shine" aria-hidden="true"></span>
             <span class="barber__sweep" aria-hidden="true"></span>
@@ -2940,7 +3013,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               </span>
               <p class="barber__role">Бороди й догляд</p>
             </div>
-            <p class="barber__text">Моделює бороду під форму обличчя і підкаже, як доглядати за нею вдома, щоб вона виглядала так само.</p>
+            <p class="barber__text">Підбирає бороду під форму обличчя і пояснить, як доглядати за нею вдома.</p>
             <a class="barber__link" href="#booking" data-master="taras">Записатися до Тараса
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -2959,8 +3032,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <div class="booking__inner">
 
         <!-- праворуч: робоче місце майстра — ножиці, бритва й помазок під теплою лампою (Google Flow, Nano Banana 3) -->
-        <figure class="booking__photo" aria-hidden="true">
-          <img src="img/booking-tools.webp?v=1" alt="" width="1200" height="1600" loading="lazy" decoding="async">
+        <figure class="booking__photo">
+          <img src="img/booking-tools.webp?v=2" alt="Ножиці, бритва й помазок на столі барбера" width="1200" height="1600" loading="lazy" decoding="async">
         </figure>
         <!-- «Ваш запис»: підсумок збирається наживо з полів форми (лише для ока — форма й так усе містить) -->
         <aside class="booking__ticket" aria-hidden="true">
@@ -2978,10 +3051,18 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </svg>
 
         <div class="booking__panel">
+          <!-- TODO: форма зараз нікуди не надсилає дані (сайт навчальний) — лише показує подяку.
+               Для справжнього запису підключити сервіс прийому заявок (Formspree, Google Forms,
+               CRM салону або свій сервер). Токен Telegram-бота чи ключі API в цей файл НЕ вписувати:
+               усе, що є в HTML і JS, бачить будь-хто. -->
           <form class="booking__form" novalidate>
+            <!-- пастка для спам-ботів: людина цього поля не бачить і не заповнює -->
+            <div class="sr-only" aria-hidden="true">
+              <label>Не заповнюйте це поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
             <p class="booking__eyebrow">Запис</p>
-            <h2 class="booking__title" id="booking-title"><span>Чекаємо у дворі</span></h2>
-            <p class="booking__form-sub">Оберіть послугу, майстра й зручний час — майстер зателефонує, щоб підтвердити.</p>
+            <h2 class="booking__title" id="booking-title"><span>Запис на стрижку</span></h2>
+            <p class="booking__form-sub">Форма займе хвилину. Потім майстер передзвонить і підтвердить запис.</p>
 
             <div class="booking__grid">
               <label class="field">
@@ -3010,9 +3091,9 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
                 <select name="master">
                   <button type="button"><selectedcontent></selectedcontent></button>
                   <option value="any"><span class="opt__ava opt__ava--any" aria-hidden="true">✦</span><span class="opt__name">Будь-який</span> <span class="opt__hint">перший вільний майстер</span></option>
-                  <option value="ostap"><img class="opt__ava opt__ava--ostap" src="img/barber-ostap.webp?v=2" alt=""><span class="opt__name">Остап</span></option>
-                  <option value="marko"><img class="opt__ava opt__ava--marko" src="img/barber-marko.webp?v=2" alt=""><span class="opt__name">Марко</span></option>
-                  <option value="taras"><img class="opt__ava opt__ava--taras" src="img/barber-taras.webp?v=2" alt=""><span class="opt__name">Тарас</span></option>
+                  <option value="ostap"><img class="opt__ava opt__ava--ostap" src="img/barber-ostap.webp?v=2" alt="" width="30" height="30" loading="lazy" decoding="async"><span class="opt__name">Остап</span></option>
+                  <option value="marko"><img class="opt__ava opt__ava--marko" src="img/barber-marko.webp?v=2" alt="" width="30" height="30" loading="lazy" decoding="async"><span class="opt__name">Марко</span></option>
+                  <option value="taras"><img class="opt__ava opt__ava--taras" src="img/barber-taras.webp?v=2" alt="" width="30" height="30" loading="lazy" decoding="async"><span class="opt__name">Тарас</span></option>
                 </select>
               </label>
               <!-- дата: свій календар замість системного; значення (РРРР-ММ-ДД) — у прихованому полі -->
@@ -3069,12 +3150,13 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               </label>
             </div>
 
-            <p class="booking__error" role="alert" hidden>Заповніть, будь ласка, поля з зірочкою.</p>
+            <p class="booking__error" role="alert" hidden>Заповніть поля із зірочкою, без них ми не зможемо вас записати.</p>
 
             <button class="btn-gold booking__submit" type="submit">
-              Записатися
+              Забронювати час
               <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
+            <p class="booking__consent">Натискаючи кнопку, ви погоджуєтесь з <a href="privacy.html">політикою конфіденційності</a>.</p>
           </form>
 
           <!-- після надсилання: подяка замість форми -->
@@ -3082,7 +3164,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             <p class="booking__eyebrow">Заявку прийнято</p>
             <h3 class="booking__form-title">Дякуємо<span class="booking__done-name"></span>!</h3>
             <p class="booking__form-sub booking__done-text"></p>
-            <button class="btn-ghost booking__again" type="button">Записатися ще раз</button>
+            <button class="btn-ghost booking__again" type="button">Записати ще когось</button>
           </div>
         </div>
 
@@ -3103,7 +3185,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           </svg>
             <span class="ft__name">Двір<small>барбершоп</small></span>
           </a>
-          <p class="ft__desc">Чоловічі стрижки, борода й гоління небезпечною бритвою — у тихому дворі на Підзамчі.</p>
+          <p class="ft__desc">Стрижемо й голимо за аркою на Підзамчі. Без черги, за записом.</p>
+          <!-- TODO: соцмережі — замінити на посилання <a href="https://…" target="_blank" rel="noopener noreferrer"> на справжні акаунти -->
           <div class="ft__soc">
             <span class="ft__soc-i" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></span>
             <span class="ft__soc-i" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></span>
@@ -3121,6 +3204,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           <p class="ft__h">Контакти</p>
           <ul class="ft__info">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>вул. Опришківська, 7, Львів<small>вхід через арку, двір праворуч</small></span></li>
+            <!-- TODO: справжній номер клієнта — зробити посиланням <a href="tel:+380…">; вигаданий номер навмисно не посилання -->
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>+380 67 314 27 08<small>дзвінки й Viber</small></span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Щодня 10:00–21:00<small>останній запис о 20:00</small></span></li>
           </ul>
@@ -3128,7 +3212,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       </div>
       <div class="ft__bar">
         <p>© 2026 Барбершоп «Двір» · Львів, Підзамче</p>
-        <p class="ft__note">Навчальний проєкт: барбершоп вигаданий</p>
+        <p class="ft__note">Навчальний проєкт: барбершоп вигаданий · <a href="privacy.html">Політика конфіденційності</a></p>
         <!-- «Нагору»: при наведенні золоте кільце обводиться, а стрілка «прокручується»;
              при натисканні стрілка злітає, лишаючи золотий слід, і сторінка плавно їде вгору -->
         <a class="ft__up" href="#top">
@@ -3516,17 +3600,29 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     portraitMq.addEventListener('change', resize);
   }
 
-  // кадри вантажимо, лише коли секція вже близько (за екран до неї)
-  if ('IntersectionObserver' in window) {
-    const near = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        near.disconnect();
-        start();
-      }
-    }, { rootMargin: '100% 0px' });
-    near.observe(section);
-  } else {
+  // Кадри важать 10–22 МБ, тому не вантажимо їх разом зі сторінкою:
+  // починаємо, щойно людина почала гортати, або коли секція вже видно на екрані
+  // (наприклад, перехід з меню). Поки кадри вантажаться, видно фото-заставку.
+  let kicked = false;
+  const go = () => {
+    if (kicked) return;
+    kicked = true;
+    window.removeEventListener('scroll', onFirstScroll);
+    if (near) near.disconnect();
     start();
+  };
+  const onFirstScroll = () => { if (window.scrollY > 0) go(); };
+  let near = null;
+  if ('IntersectionObserver' in window) {
+    // -15% знизу: секція має справді зайти в екран (на старті вона лише торкається його краю)
+    near = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) go();
+    }, { rootMargin: '0px 0px -15% 0px' });
+    near.observe(section);
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+    if (window.scrollY > 0) go();
+  } else {
+    go();
   }
 })();
   </script>
@@ -3864,6 +3960,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    // заповнене поле-пастка — це бот: показуємо подяку, але нічого не надсилаємо
+    const isBot = !!(form.elements.website && form.elements.website.value);
     const ok = form.checkValidity() && !!f.date.value;
     if (!ok) {
       form.classList.add('was-tried');
@@ -3880,7 +3978,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     done.querySelector('.booking__done-name').textContent = ', ' + f.name.value.trim();
     done.querySelector('.booking__done-text').textContent =
       `Чекаємо вас ${date} о ${f.time.value}${who} на «${f.service.value}». ` +
-      `Ми зателефонуємо на ${f.phone.value.trim()}, щоб підтвердити запис.`;
+      `Зателефонуємо на ${f.phone.value.trim()}, щоб підтвердити. Вхід через арку, двір праворуч.`;
     const panel = form.closest('.booking__panel');
     panel.style.minHeight = panel.offsetHeight + 'px';
     panel.classList.add('is-done');
@@ -3888,6 +3986,12 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     done.hidden = false;
     if (ticket) ticket.classList.add('is-done');
     done.querySelector('.booking__again').focus();
+
+    if (isBot) return;
+    // TODO: тут надіслати заявку в сервіс прийому заявок (див. коментар над формою)
+    // аналітика: подія успішної заявки (спрацює, коли GA4 / Meta Pixel буде підключено)
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service: f.service.value });
+    if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
   });
 
   done.querySelector('.booking__again').addEventListener('click', () => {
