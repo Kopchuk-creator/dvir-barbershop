@@ -31,8 +31,8 @@
   --gold-line: linear-gradient(90deg, #c9a463 0%, #e8d3a0 50%, #c9a463 100%);
 
   /* діагональ фото: верх і низ (у % від ширини екрана) — нахил як у референсі */
-  --edge-top: 62.5%;
-  --edge-bottom: 39%;
+  --edge-top: 59%;
+  --edge-bottom: 46%;
 
   --pad-x: clamp(20px, 4.4vw, 72px);
   --font-display: "Yeseva One", "Times New Roman", serif;
@@ -1170,7 +1170,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 /* ===== Майстри ===== */
 
 .barbers {
-  padding: clamp(88px, 10vw, 150px) var(--pad-x) clamp(88px, 10vw, 150px);
+  padding: clamp(48px, 5vw, 80px) var(--pad-x);
 }
 
 /* шапка — як у «Про нас» і «Послугах»: назва розділу з рискою і H2 */
@@ -1385,12 +1385,720 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   75% { transform: translateX(-1px) rotate(-2deg); }
 }
 
+/* ===== Запис і як знайти ===== */
+
+/* дві колонки, як у референсі: ліворуч як дійти й контакти, праворуч форма */
+.booking {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(48px, 5vw, 80px) var(--pad-x);
+  overflow: clip;   /* світіння вогника не виходить за край екрана на телефоні */
+}
+/* форма ліворуч, праворуч фото робочого місця майстра; між ними золота діагональ, як у hero, але крутіша.
+   Лінія йде від (середина + --d) угорі до (середина − --d) внизу. Рамка з вогником — навколо всього блоку */
+.booking__inner {
+  --d: clamp(22px, 2.4vw, 40px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.booking__photo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(50% - var(--d));
+  margin: 0;
+  overflow: hidden;
+  clip-path: polygon(calc(2 * var(--d)) 0, 100% 0, 100% 100%, 0 100%);
+}
+.booking__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+  filter: brightness(0.92);
+  transition: scale 6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* лампа Едісона ледь мерехтить — уся сцена злегка «дихає» світлом */
+  animation: lamp-flicker 7s steps(1, end) infinite;
+}
+@keyframes lamp-flicker {
+  0%, 100% { filter: brightness(0.92); }
+  8%  { filter: brightness(0.97); }
+  10% { filter: brightness(0.9); }
+  12% { filter: brightness(0.95); }
+  41% { filter: brightness(0.93); }
+  43% { filter: brightness(0.98); }
+  44% { filter: brightness(0.91); }
+  72% { filter: brightness(0.94); }
+  74% { filter: brightness(0.9); }
+  76% { filter: brightness(0.96); }
+}
+/* поки людина в блоці запису — фото дуже повільно наближається */
+.booking__inner:hover .booking__photo img { scale: 1.05; }
+
+/* ---------- картка «Ваш запис» на фото: збирається наживо, поки заповнюють форму ---------- */
+.booking__ticket {
+  position: absolute;
+  right: clamp(18px, 2.4vw, 36px);
+  top: clamp(18px, 2.4vw, 36px);   /* угорі, на дзеркалі — інструменти внизу лишаються відкритими */
+  z-index: 1;
+  width: min(280px, calc(100% - 2 * var(--d) - 48px));
+  padding: 20px 22px 18px;
+  border: 1px solid rgba(220, 189, 124, 0.28);
+  background: rgba(5, 5, 5, 0.58);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  color: rgba(244, 241, 234, 0.82);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.booking__ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+/* крапка «наживо»: світиться, коли щось уже обрано */
+.booking__ticket-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(220, 189, 124, 0.3);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.booking__ticket.is-filled .booking__ticket-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(220, 189, 124, 0.15), 0 0 12px rgba(220, 189, 124, 0.7);
+  animation: ticket-dot 2.4s ease-in-out infinite;
+}
+@keyframes ticket-dot { 50% { box-shadow: 0 0 0 7px rgba(220, 189, 124, 0), 0 0 16px rgba(220, 189, 124, 0.9); } }
+.booking__ticket dl { display: grid; gap: 8px; margin: 0; }
+.booking__ticket-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+}
+.booking__ticket dt { color: rgba(244, 241, 234, 0.45); }
+.booking__ticket dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--white);
+}
+.booking__ticket dd.is-empty { color: rgba(244, 241, 234, 0.3); }
+/* щойно змінене значення спалахує золотом */
+.booking__ticket dd.is-new { animation: ticket-new 0.9s ease; }
+@keyframes ticket-new {
+  0% { color: var(--gold); transform: translateY(6px); opacity: 0; }
+  40% { color: var(--gold); transform: none; opacity: 1; }
+  100% { color: var(--white); }
+}
+.booking__ticket-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(220, 189, 124, 0.3);
+}
+.booking__ticket-total span { color: rgba(244, 241, 234, 0.45); }
+.booking__ticket-total strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+/* після надсилання — «квиток» гаситься штампом */
+.booking__ticket-stamp {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  padding: 6px 14px;
+  border: 2px solid var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(5, 5, 5, 0.6);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.8);
+  pointer-events: none;
+}
+.booking__ticket.is-done .booking__ticket-stamp {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.booking__ticket.is-done dl,
+.booking__ticket.is-done .booking__ticket-total { opacity: 0.5; transition: opacity 0.4s; }
+
+/* ---------- під активним полем пробігає золота лінія зліва направо ---------- */
+.booking__grid .field:not(.slots) { position: relative; }
+.booking__grid .field:not(.slots)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #b8924f, #ecd6a2 60%, #b8924f);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.booking__grid .field:not(.slots):focus-within::after { transform: scaleX(1); }
+/* знизу фото трохи темніше — як вечірнє світло в барбершопі */
+.booking__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 55%, rgba(5, 5, 5, 0.45) 100%);
+}
+.booking__line {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--d));
+  width: calc(2 * var(--d));
+  height: 100%;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+.booking__line line {
+  stroke: url(#hero-line-gold);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+.booking__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.booking__eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+.booking__title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 60px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+.booking__title span {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.booking__panel {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 4vw, 60px);
+  padding-right: calc(clamp(28px, 4vw, 60px) + var(--d));   /* щоб поля не заходили під діагональ */
+}
+.booking__panel .booking__title { margin-bottom: 12px; }
+/* після надсилання панель не стискається: подяка стоїть посередині тієї ж висоти */
+.booking__panel.is-done {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* тонка тьмяна рамка і золотий вогник, що безперервно об'їжджає форму по колу */
+@property --run { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.booking__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background:
+    conic-gradient(from var(--run), rgba(220, 189, 124, 0) 0deg, rgba(220, 189, 124, 0) 250deg,
+                   rgba(232, 211, 160, 0.95) 340deg, rgba(220, 189, 124, 0) 360deg),
+    rgba(220, 189, 124, 0.1);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: panel-run 6s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+/* м'яке світіння навколо вогника: той самий вогник, але ширший і розмитий */
+.booking__inner::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 4px;
+  background: conic-gradient(from var(--run), rgba(220, 189, 124, 0) 0deg, rgba(220, 189, 124, 0) 280deg,
+                             rgba(240, 214, 150, 0.85) 345deg, rgba(220, 189, 124, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(5px);
+  animation: panel-run 6s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+@keyframes panel-run { to { --run: 360deg; } }
+.booking__form-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 2.4vw, 38px);
+  line-height: 1.15;
+  color: var(--white);
+}
+.booking__form-sub {
+  margin: 0 0 30px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(244, 241, 234, 0.6);
+}
+
+/* поля: дві колонки, коментар на всю ширину */
+.booking__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 28px;
+}
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field--wide { grid-column: 1 / -1; }
+.field__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.75);
+}
+.field__label b { color: var(--gold); font-weight: 600; }
+/* поля без «коробок» — лише тонка лінія знизу, при фокусі вона золота */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(220, 189, 124, 0.22);
+  border-radius: 0;
+  background-color: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--white);
+  color-scheme: dark;   /* темний календар і список у браузері */
+  transition: border-color 0.25s, background-color 0.25s;
+}
+/* «Побажання» — як інші поля: один рядок над лінією; довший текст розтягує поле вниз */
+.field textarea {
+  resize: none;
+  min-height: 0;
+  overflow: hidden;
+  field-sizing: content;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(244, 241, 234, 0.35); }
+.field select {
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcbd7c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 16px;
+}
+.field select:invalid { color: rgba(244, 241, 234, 0.4); }
+.field option { color: var(--white); background: #111; }
+.field input:hover,
+.field select:hover,
+.field textarea:hover { border-bottom-color: rgba(220, 189, 124, 0.45); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+/* Випадаючі списки: темна панель із золотою рамкою, плавний виїзд, пункти по черзі,
+   стрілка обертається. Працює в браузерах, що вміють оформлювати <select> (Chrome, Edge);
+   в інших лишається звичайний список, а ціни й фото просто не показуються. */
+.opt__price, .opt__ava, .opt__hint { display: none; }
+@supports (appearance: base-select) {
+  .field select,
+  .field select::picker(select) { appearance: base-select; }
+
+  .field select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-image: none;
+    cursor: pointer;
+  }
+  /* стрілка — золота, при відкритті обертається */
+  .field select::picker-icon {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcbd7c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .field select:open::picker-icon { rotate: 180deg; }
+  .field select:open { border-bottom-color: var(--gold); }
+
+  /* сама панель списку */
+  /* панель списку рівно по ширині поля: від початку до кінця лінії знизу */
+  .field select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    min-width: 0;
+    margin: 6px 0 0;
+    padding: 6px;
+    max-height: 290px;
+    border: 1px solid rgba(220, 189, 124, 0.4);
+    border-radius: 2px;
+    background: #0c0c0c;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.6);
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(220, 189, 124, 0.4) transparent;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.22s ease, translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+                display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  .field select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style {
+    .field select:open::picker(select) { opacity: 0; translate: 0 -8px; }
+  }
+
+  /* пункти: з'являються по черзі, золотіють при наведенні */
+  .field option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 11px 12px;
+    border-radius: 2px;
+    font-size: 15px;
+    color: rgba(244, 241, 234, 0.85);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .field option[disabled] { display: none; }   /* «Оберіть …» — лише підказка в полі */
+  .field option:hover,
+  .field option:focus-visible {
+    outline: none;
+    background: rgba(220, 189, 124, 0.1);
+    color: #f0dcaa;
+  }
+  .field option:checked { color: var(--gold); }
+  .field option::checkmark { content: "✓"; order: 3; margin-left: 4px; color: var(--gold); font-size: 13px; }
+  .field select:open option { animation: opt-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .field select:open option:nth-child(2) { animation-delay: 0.03s; }
+  .field select:open option:nth-child(3) { animation-delay: 0.06s; }
+  .field select:open option:nth-child(4) { animation-delay: 0.09s; }
+  .field select:open option:nth-child(5) { animation-delay: 0.12s; }
+  .field select:open option:nth-child(6) { animation-delay: 0.15s; }
+  .field select:open option:nth-child(7) { animation-delay: 0.18s; }
+  .field select:open option:nth-child(n+8) { animation-delay: 0.21s; }
+  @keyframes opt-in { from { opacity: 0; translate: -10px 0; } }
+
+  /* ціни — окремою колонкою біля правого краю, рівно одна під одною.
+     Montserrat із цифрами однакової ширини, щоб суми не «гуляли» */
+  .field option { position: relative; }
+  .field select[name="service"] option { padding-right: 84px; }
+  /* без галочки: у вузькому списку вона переносилась на окремий рядок — обране підсвічене тлом */
+  .field select option::checkmark { display: none; }
+  .field select option:checked { background: rgba(220, 189, 124, 0.08); }
+  .opt__price {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--gold);
+  }
+  /* кругле фото майстра */
+  .opt__ava {
+    display: block;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(220, 189, 124, 0.45);
+  }
+  .opt__ava--ostap { object-position: 38% 20%; }
+  .opt__ava--marko { object-position: 46% 22%; }
+  .opt__ava--taras { object-position: 34% 18%; }
+  .opt__ava--any {
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #1d160a;
+    background: var(--gold-fill);
+  }
+  /* у самому полі — лише назва послуги (без ціни) і маленьке фото майстра поруч з ім'ям */
+  .field select > button {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+  .field selectedcontent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .field selectedcontent .opt__price,
+  .field selectedcontent .opt__hint { display: none; }
+  .field selectedcontent .opt__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* підпис під «Будь-який» у списку */
+  .field option[value="any"] { flex-wrap: wrap; row-gap: 0; }
+  .opt__hint {
+    display: block;
+    flex-basis: 100%;
+    margin-left: 42px;
+    font-size: 12px;
+    color: rgba(244, 241, 234, 0.45);
+  }
+  .field selectedcontent .opt__ava { width: 24px; height: 24px; }
+  .field selectedcontent .opt__ava--any { font-size: 11px; }
+}
+
+/* --- Дата: свій календарик — мінімалістичний: лише цифри, без кружечків і рамок --- */
+.field--date { position: relative; }
+.date-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(220, 189, 124, 0.22);
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.date-btn.is-empty { color: rgba(244, 241, 234, 0.4); }
+.date-btn:hover { border-bottom-color: rgba(220, 189, 124, 0.45); }
+.date-btn:focus-visible,
+.date-btn[aria-expanded="true"] { outline: none; border-bottom-color: var(--gold); }
+.date-btn svg,
+.cal__nav svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.booking__form.was-tried .date-btn.is-empty { border-bottom-color: rgba(214, 120, 96, 0.75); }
+
+.cal {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;   /* дата стоїть праворуч від майстра — календар розкривається ліворуч, над ним */
+  width: min(330px, calc(100vw - 2 * var(--pad-x)));
+  padding: 18px 16px 14px;
+  border: 1px solid rgba(220, 189, 124, 0.18);
+  border-radius: 2px;
+  background: #0c0c0c;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+  transform-origin: top right;
+  animation: cal-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes cal-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cal__month {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--white);
+}
+.cal__month::first-letter { text-transform: uppercase; }
+.cal__nav {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.cal__nav:hover:not(:disabled) { opacity: 0.75; }
+.cal__nav:disabled { opacity: 0.25; cursor: default; }
+.cal__week,
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.cal__week {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.35);
+}
+.cal__grid.is-sliding { animation: cal-slide 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes cal-slide { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 14px)); } }
+.cal__day {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: rgba(244, 241, 234, 0.85);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.cal__day:hover:not(:disabled) { color: #f0dcaa; }
+.cal__day:focus-visible { outline: 1px solid rgba(220, 189, 124, 0.6); outline-offset: -4px; }
+/* сьогодні — золота цифра з крапкою знизу */
+.cal__day.is-today { color: var(--gold); }
+.cal__day.is-today::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+/* обраний день — золотий і підкреслений */
+.cal__day.is-selected { color: var(--gold); font-weight: 600; }
+.cal__day.is-selected::before {
+  content: "";
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+.cal__day.is-selected.is-today::after { display: none; }
+.cal__day:disabled { color: rgba(244, 241, 234, 0.2); cursor: default; }
+
+/* --- Час: один тонкий рядок, що гортається вбік; зайняті години не показуємо --- */
+.slots {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.slots legend { padding: 0; margin-bottom: 6px; }
+.slots__track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(220, 189, 124, 0.3) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.slot { position: relative; scroll-snap-align: start; }
+.slot:has(input:disabled) { display: none; }
+.slot input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.slot span {
+  display: block;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 241, 234, 0.55);
+  box-shadow: inset 0 -1px 0 rgba(220, 189, 124, 0);
+  cursor: pointer;
+  transition: color 0.2s, box-shadow 0.25s;
+}
+.slot:hover span { color: #f0dcaa; }
+.slot input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: -2px; }
+/* обраний час — золотий і підкреслений */
+.slot input:checked + span {
+  color: var(--gold);
+  box-shadow: inset 0 -1px 0 var(--gold);
+}
+.booking__form.was-tried .slots:has(input:invalid) .slot span { color: #e2a48f; }
+
+/* незаповнене обов'язкове поле після спроби надіслати */
+.booking__form.was-tried .field :invalid { border-bottom-color: rgba(214, 120, 96, 0.75); }
+
+.booking__error {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #e2a48f;
+}
+.booking__submit { margin-top: 28px; }
+.booking__done .booking__form-sub { margin-bottom: 26px; }
+
 /* ===== Адаптив ===== */
 
 @media (max-width: 1100px) {
   :root {
-    --edge-top: 68%;
-    --edge-bottom: 46%;
+    --edge-top: 66%;
+    --edge-bottom: 54%;
   }
   .hero__content { max-width: 60vw; }
   /* фото вужче — зсуваємо кадр, щоб обличчя не ховалося під смугою */
@@ -1525,6 +2233,21 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   }
   .barbers__list::-webkit-scrollbar { display: none; }
   .barber { scroll-snap-align: start; }
+}
+
+/* планшет і телефон: лише форма, без фото й діагоналі */
+@media (max-width: 960px) {
+  .booking__inner { grid-template-columns: minmax(0, 1fr); }
+  .booking__photo, .booking__line, .booking__ticket { display: none; }   /* на планшеті й телефоні — одразу форма */
+  .booking__panel { padding-right: clamp(28px, 4vw, 60px); }
+}
+@media (max-width: 560px) {
+  .booking__eyebrow { margin-bottom: 12px; font-size: 11px; letter-spacing: 0.16em; }
+  .booking__title { font-size: clamp(28px, 8vw, 44px); }
+  .booking__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .booking__inner { margin: 0 calc(var(--pad-x) * -1); }
+  .booking__panel { padding: 32px var(--pad-x); }
+  .booking__submit { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 480px) {
@@ -1695,6 +2418,62 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 }
 .barber__badge.is-shaking { animation: badge-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 
+/* --- Запис: 1) золота лінія малюється згори вниз; 2) фото відкривається від лінії, як шторка,
+       і повільно стає на місце; 3) хвилею піднімаються рядки форми; 4) рамка з вогником і картка --- */
+.reveal-on .booking__line {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1) 0.15s;
+}
+.reveal-on .booking.is-in .booking__line { clip-path: inset(0 0 0 0); }
+.reveal-on .booking__photo {
+  clip-path: polygon(calc(2 * var(--d)) 0, calc(2 * var(--d)) 0, 0 100%, 0 100%);
+  transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1) 0.7s;
+}
+.reveal-on .booking.is-in .booking__photo {
+  clip-path: polygon(calc(2 * var(--d)) 0, 100% 0, 100% 100%, 0 100%);
+}
+.reveal-on .booking__photo img { scale: 1.18; }
+.reveal-on .booking.is-in .booking__photo img {
+  scale: 1;
+  transition: scale 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s;
+}
+.reveal-on .booking.is-in .booking__inner:hover .booking__photo img {
+  scale: 1.05;
+  transition: scale 6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-on .booking__inner::before,
+.reveal-on .booking__inner::after { opacity: 0; transition: opacity 1.2s ease 1.6s; }
+.reveal-on .booking.is-in .booking__inner::before,
+.reveal-on .booking.is-in .booking__inner::after { opacity: 1; }
+
+.reveal-on .booking__eyebrow::before { width: 0; transition: width 0.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal-on .booking.is-in .booking__eyebrow::before { width: 36px; }
+.reveal-on .booking__form .booking__eyebrow { opacity: 0; transition: opacity 0.6s 0.3s ease; }
+.reveal-on .booking.is-in .booking__form .booking__eyebrow { opacity: 1; }
+.reveal-on .booking__title { overflow: hidden; }
+.reveal-on .booking__title span {
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+}
+.reveal-on .booking.is-in .booking__title span { transform: none; }
+.reveal-on .booking__form-sub,
+.reveal-on .booking__grid > *,
+.reveal-on .booking__submit {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.6s + var(--i, 0) * 0.08s);
+}
+.reveal-on .booking.is-in .booking__form-sub,
+.reveal-on .booking.is-in .booking__grid > *,
+.reveal-on .booking.is-in .booking__submit { opacity: 1; transform: none; }
+.reveal-on .booking__ticket {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 0.7s ease 2.1s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 2.1s;
+}
+.reveal-on .booking.is-in .booking__ticket { opacity: 1; transform: none; }
+
   </style>
 </head>
 <body>
@@ -1726,11 +2505,10 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     </a>
 
     <nav class="nav" aria-label="Головне меню">
-      <!-- порядок як у структурі: 2 Про нас → 3 Послуги й ціни → 4 Майстри → 5 Запис і як знайти -->
+      <!-- порядок як у структурі: 2 Про нас → 3 Послуги й ціни → 4 Майстри (запис — кнопка праворуч; «Як знайти» повернеться з футером) -->
       <a href="#about">Про нас</a>
       <a href="#services">Послуги й ціни</a>
       <a href="#barbers">Майстри</a>
-      <a href="#contacts">Як знайти</a>
     </nav>
 
     <a class="btn-gold btn-gold--sm topbar__cta" href="#booking">Записатися</a>
@@ -1747,7 +2525,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <li><a href="#about"><span class="menu__num">01</span><span class="menu__text">Про нас</span></a></li>
       <li><a href="#services"><span class="menu__num">02</span><span class="menu__text">Послуги й ціни</span></a></li>
       <li><a href="#barbers"><span class="menu__num">03</span><span class="menu__text">Майстри</span></a></li>
-      <li><a href="#contacts"><span class="menu__num">04</span><span class="menu__text">Як знайти</span></a></li>
     </ol>
     <div class="menu__footer">
       <a class="btn-gold" href="#booking">Записатися</a>
@@ -1780,8 +2557,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <!-- Золота лінія по діагоналі. Координати в % ширини/висоти:
            x1 = --edge-top, x2 = --edge-bottom (див. css/style.css) -->
       <svg class="hero__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line class="hero__line-desk" x1="62.5" y1="0" x2="39" y2="100"/>
-        <line class="hero__line-tab" x1="68" y1="0" x2="46" y2="100"/>
+        <line class="hero__line-desk" x1="59" y1="0" x2="46" y2="100"/>
+        <line class="hero__line-tab" x1="66" y1="0" x2="54" y2="100"/>
       </svg>
 
       <div class="hero__content">
@@ -2005,7 +2782,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <p class="barber__role">Засновник · класика й гоління</p>
             </div>
             <p class="barber__text">Стрижки ножицями й королівське гоління небезпечною бритвою. Той самий, з якого почався «Двір».</p>
-            <a class="barber__link" href="#booking">Записатися до Остапа
+            <a class="barber__link" href="#booking" data-master="ostap">Записатися до Остапа
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -2026,7 +2803,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <p class="barber__role">Фейди й сучасні стрижки</p>
             </div>
             <p class="barber__text">Чисті переходи від шкіри до довжини і форма, яка тримається, а не розпадається після першого миття.</p>
-            <a class="barber__link" href="#booking">Записатися до Марка
+            <a class="barber__link" href="#booking" data-master="marko">Записатися до Марка
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -2047,11 +2824,151 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <p class="barber__role">Бороди й догляд</p>
             </div>
             <p class="barber__text">Моделює бороду під форму обличчя і підкаже, як доглядати за нею вдома, щоб вона виглядала так само.</p>
-            <a class="barber__link" href="#booking">Записатися до Тараса
+            <a class="barber__link" href="#booking" data-master="taras">Записатися до Тараса
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- Запис і як знайти (за референсом користувача): ліворуч як дійти й контакти
+         з тонкими золотими іконками, праворуч форма запису. Сайт навчальний — заявка нікуди
+         не надсилається, форма лише показує подяку. Кнопки «Записатися до …» у картках
+         майстрів і рядки прайсу одразу обирають майстра чи послугу у формі.
+         Адреса, телефон і графік вигадані (барбершоп навчальний). Телефон навмисно без tel:-посилання:
+         вигаданий номер може належати реальній людині. Соцмережі — href="#", без вигаданих акаунтів. -->
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking__inner">
+
+        <!-- праворуч: робоче місце майстра — ножиці, бритва й помазок під теплою лампою (Google Flow, Nano Banana 3) -->
+        <figure class="booking__photo" aria-hidden="true">
+          <img src="img/booking-tools.webp?v=1" alt="" width="1200" height="1600" loading="lazy" decoding="async">
+        </figure>
+        <!-- «Ваш запис»: підсумок збирається наживо з полів форми (лише для ока — форма й так усе містить) -->
+        <aside class="booking__ticket" aria-hidden="true">
+          <p class="booking__ticket-head">Ваш запис <span class="booking__ticket-dot"></span></p>
+          <dl>
+            <div class="booking__ticket-row"><dt>Послуга</dt><dd class="is-empty" data-t="service">—</dd></div>
+            <div class="booking__ticket-row"><dt>Майстер</dt><dd data-t="master">Будь-який</dd></div>
+            <div class="booking__ticket-row"><dt>Коли</dt><dd class="is-empty" data-t="when">—</dd></div>
+          </dl>
+          <p class="booking__ticket-total"><span>До сплати</span><strong data-t="price">0 ₴</strong></p>
+          <span class="booking__ticket-stamp">Прийнято</span>
+        </aside>
+        <svg class="booking__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="100" y1="0" x2="0" y2="100"/>
+        </svg>
+
+        <div class="booking__panel">
+          <form class="booking__form" novalidate>
+            <p class="booking__eyebrow">Запис</p>
+            <h2 class="booking__title" id="booking-title"><span>Чекаємо у дворі</span></h2>
+            <p class="booking__form-sub">Оберіть послугу, майстра й зручний час — майстер зателефонує, щоб підтвердити.</p>
+
+            <div class="booking__grid">
+              <label class="field">
+                <span class="field__label">Ім'я <b aria-hidden="true">*</b></span>
+                <input type="text" name="name" autocomplete="given-name" placeholder="Як до вас звертатися" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Телефон <b aria-hidden="true">*</b></span>
+                <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380" required>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Послуга <b aria-hidden="true">*</b></span>
+                <select name="service" required>
+                  <button type="button"><selectedcontent></selectedcontent></button>
+                  <option value="" selected disabled>Оберіть послугу</option>
+                  <option value="Чоловіча стрижка"><span class="opt__name">Чоловіча стрижка</span> <span class="opt__price">650&nbsp;₴</span></option>
+                  <option value="Фейд"><span class="opt__name">Фейд</span> <span class="opt__price">750&nbsp;₴</span></option>
+                  <option value="Дитяча стрижка"><span class="opt__name">Дитяча стрижка</span> <span class="opt__price">500&nbsp;₴</span></option>
+                  <option value="Моделювання бороди"><span class="opt__name">Моделювання бороди</span> <span class="opt__price">450&nbsp;₴</span></option>
+                  <option value="Королівське гоління"><span class="opt__name">Королівське гоління</span> <span class="opt__price">650&nbsp;₴</span></option>
+                  <option value="Стрижка + борода"><span class="opt__name">Стрижка + борода</span> <span class="opt__price">1&nbsp;000&nbsp;₴</span></option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Майстер</span>
+                <select name="master">
+                  <button type="button"><selectedcontent></selectedcontent></button>
+                  <option value="any"><span class="opt__ava opt__ava--any" aria-hidden="true">✦</span><span class="opt__name">Будь-який</span> <span class="opt__hint">перший вільний майстер</span></option>
+                  <option value="ostap"><img class="opt__ava opt__ava--ostap" src="img/barber-ostap.webp?v=2" alt=""><span class="opt__name">Остап</span></option>
+                  <option value="marko"><img class="opt__ava opt__ava--marko" src="img/barber-marko.webp?v=2" alt=""><span class="opt__name">Марко</span></option>
+                  <option value="taras"><img class="opt__ava opt__ava--taras" src="img/barber-taras.webp?v=2" alt=""><span class="opt__name">Тарас</span></option>
+                </select>
+              </label>
+              <!-- дата: свій календар замість системного; значення (РРРР-ММ-ДД) — у прихованому полі -->
+              <div class="field field--date">
+                <span class="field__label" id="date-label">Дата <b aria-hidden="true">*</b></span>
+                <button class="date-btn" type="button" aria-haspopup="dialog" aria-expanded="false"
+                        aria-labelledby="date-label date-value">
+                  <span class="date-btn__value" id="date-value">Оберіть дату</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                </button>
+                <input type="hidden" name="date">
+                <div class="cal" role="dialog" aria-label="Вибір дати" hidden>
+                  <div class="cal__head">
+                    <button class="cal__nav" type="button" data-step="-1" aria-label="Попередній місяць"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                    <p class="cal__month" aria-live="polite"></p>
+                    <button class="cal__nav" type="button" data-step="1" aria-label="Наступний місяць"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                  </div>
+                  <div class="cal__week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+                  <div class="cal__grid"></div>
+                </div>
+              </div>
+
+              <!-- час: тонкий рядок годин; після вибору дати зайняті години зникають -->
+              <fieldset class="field field--wide slots">
+                <legend class="field__label">Час <b aria-hidden="true">*</b></legend>
+                <!-- один рядок, що гортається вбік; зайняті години скрипт вимикає, а стилі ховають -->
+                <div class="slots__track">
+                  <label class="slot"><input type="radio" name="time" value="10:00" required><span>10:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="10:30" required><span>10:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="11:00" required><span>11:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="11:30" required><span>11:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="12:00" required><span>12:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="12:30" required><span>12:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="13:00" required><span>13:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="13:30" required><span>13:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="14:00" required><span>14:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="14:30" required><span>14:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="15:00" required><span>15:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="15:30" required><span>15:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="16:00" required><span>16:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="16:30" required><span>16:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="17:00" required><span>17:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="17:30" required><span>17:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="18:00" required><span>18:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="18:30" required><span>18:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="19:00" required><span>19:00</span></label>
+                  <label class="slot"><input type="radio" name="time" value="19:30" required><span>19:30</span></label>
+                  <label class="slot"><input type="radio" name="time" value="20:00" required><span>20:00</span></label>
+                </div>
+              </fieldset>
+              <label class="field field--wide">
+                <span class="field__label">Побажання</span>
+                <textarea name="note" rows="1" placeholder="Наприклад: хочу коротше з боків"></textarea>
+              </label>
+            </div>
+
+            <p class="booking__error" role="alert" hidden>Заповніть, будь ласка, поля з зірочкою.</p>
+
+            <button class="btn-gold booking__submit" type="submit">
+              Записатися
+              <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <!-- після надсилання: подяка замість форми -->
+          <div class="booking__done" role="status" hidden>
+            <p class="booking__eyebrow">Заявку прийнято</p>
+            <h3 class="booking__form-title">Дякуємо<span class="booking__done-name"></span>!</h3>
+            <p class="booking__form-sub booking__done-text"></p>
+            <button class="btn-ghost booking__again" type="button">Записатися ще раз</button>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -2533,7 +3450,277 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     });
   }, { threshold: 0.25 });
 
-  document.querySelectorAll('.services, .barbers').forEach((s) => io.observe(s));
+  // рядки форми з'являються хвилею: кожен має свій порядковий номер
+  document.querySelectorAll('.booking__grid > *').forEach((el, i) => el.style.setProperty('--i', i + 1));
+  const submit = document.querySelector('.booking__submit');
+  if (submit) submit.style.setProperty('--i', document.querySelectorAll('.booking__grid > *').length + 1);
+
+  document.querySelectorAll('.services, .barbers, .booking').forEach((s) => io.observe(s));
+})();
+  </script>
+  <!-- «Запис»: свій календар, віконця часу із «зайнятими» слотами, перевірка полів і подяка
+       (сайт навчальний — заявка нікуди не надсилається). Кнопки «Записатися до …» і рядки
+       прайсу одразу обирають майстра чи послугу -->
+  <script>
+(function () {
+  const form = document.querySelector('.booking__form');
+  if (!form) return;
+  const done = document.querySelector('.booking__done');
+  const error = form.querySelector('.booking__error');
+  const f = form.elements;
+
+  const MONTHS = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const lastDay = new Date(today);
+  lastDay.setDate(lastDay.getDate() + 60);        // записуємо на два місяці вперед
+
+  // ---------- календар ----------
+  const btn = form.querySelector('.date-btn');
+  const btnValue = form.querySelector('.date-btn__value');
+  const cal = form.querySelector('.cal');
+  const grid = cal.querySelector('.cal__grid');
+  const monthEl = cal.querySelector('.cal__month');
+  const [prevBtn, nextBtn] = cal.querySelectorAll('.cal__nav');
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  btn.classList.add('is-empty');
+
+  function render(dir) {
+    monthEl.textContent = `${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+    prevBtn.disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    nextBtn.disabled = view >= new Date(lastDay.getFullYear(), lastDay.getMonth(), 1);
+    grid.innerHTML = '';
+    const offset = (view.getDay() + 6) % 7;        // тиждень з понеділка
+    for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('span'));
+    const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(view.getFullYear(), view.getMonth(), d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cal__day';
+      b.textContent = d;
+      b.dataset.iso = iso(date);
+      b.setAttribute('aria-label', date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', weekday: 'long' }));
+      if (date < today || date > lastDay) b.disabled = true;
+      if (+date === +today) b.classList.add('is-today');
+      if (b.dataset.iso === f.date.value) { b.classList.add('is-selected'); b.setAttribute('aria-pressed', 'true'); }
+      grid.appendChild(b);
+    }
+    if (dir) {
+      grid.style.setProperty('--dir', dir);
+      grid.classList.remove('is-sliding');
+      void grid.offsetWidth;
+      grid.classList.add('is-sliding');
+    }
+  }
+
+  function openCal() {
+    if (f.date.value) {
+      const d = new Date(f.date.value + 'T00:00');
+      view = new Date(d.getFullYear(), d.getMonth(), 1);
+    }
+    render();
+    cal.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    (grid.querySelector('.is-selected') || grid.querySelector('.cal__day:not(:disabled)')).focus();
+  }
+  function closeCal(focusBtn) {
+    if (cal.hidden) return;
+    cal.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (focusBtn) btn.focus();
+  }
+
+  btn.addEventListener('click', () => (cal.hidden ? openCal() : closeCal()));
+  prevBtn.addEventListener('click', () => { view.setMonth(view.getMonth() - 1); render(-1); });
+  nextBtn.addEventListener('click', () => { view.setMonth(view.getMonth() + 1); render(1); });
+  grid.addEventListener('click', (e) => {
+    const day = e.target.closest('.cal__day');
+    if (!day || day.disabled) return;
+    setDate(day.dataset.iso);
+    closeCal(true);
+  });
+  // стрілками по днях, Escape — закрити
+  cal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeCal(true); return; }
+    const day = e.target.closest('.cal__day');
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!day || !step) return;
+    e.preventDefault();
+    const days = [...grid.querySelectorAll('.cal__day')];
+    const next = days[days.indexOf(day) + step];
+    if (next && !next.disabled) next.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!cal.hidden && !e.target.closest('.field--date')) closeCal();
+  });
+
+  function setDate(value) {
+    f.date.value = value;
+    if (value) {
+      const d = new Date(value + 'T00:00');
+      const text = d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', weekday: 'long' });
+      // «середа, 16 грудня» → «16 грудня, середа»
+      const [wd, rest] = text.split(', ');
+      btnValue.textContent = rest ? `${rest}, ${wd}` : text;
+      btn.classList.remove('is-empty');
+    } else {
+      btnValue.textContent = 'Оберіть дату';
+      btn.classList.add('is-empty');
+    }
+    updateSlots();
+  }
+
+  // ---------- віконця часу ----------
+  // «Зайнятість» вигадана, але стабільна: для однакових дати й майстра — та сама картина
+  function busy(seed) {
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 0x5bd1e995);
+    h ^= h >>> 15;
+    return ((h >>> 0) % 100) < 30;
+  }
+  function updateSlots() {
+    const date = f.date.value;
+    const master = f.master.value;
+    const now = new Date();
+    const isToday = date === iso(now);
+    form.querySelectorAll('.slot input').forEach((input) => {
+      let off = false;
+      if (date) {
+        const [hh, mm] = input.value.split(':').map(Number);
+        const tooEarly = isToday && (hh * 60 + mm) < (now.getHours() * 60 + now.getMinutes() + 30);
+        // «будь-який» — віконце зайняте, лише коли зайняті всі троє майстрів
+        const taken = master === 'any'
+          ? ['ostap', 'marko', 'taras'].every((m) => busy(date + m + input.value))
+          : busy(date + master + input.value);
+        off = tooEarly || taken;
+      }
+      input.disabled = off;
+      if (off && input.checked) input.checked = false;
+    });
+    renderTicket();
+  }
+
+  // ---------- картка «Ваш запис» ----------
+  // var, а не const: updateSlots() може викликатися раніше, ніж виконається цей рядок
+  var ticket = document.querySelector('.booking__ticket');
+  var tEl = (k) => ticket && ticket.querySelector(`[data-t="${k}"]`);
+  var shownPrice = 0;
+  var priceRaf = 0;
+  function setT(k, text, empty) {
+    const el = tEl(k);
+    if (!el || el.textContent === text) return;
+    el.textContent = text;
+    el.classList.toggle('is-empty', !!empty);
+    el.classList.remove('is-new');
+    void el.offsetWidth;
+    if (!empty) el.classList.add('is-new');
+  }
+  var fmtPrice = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₴';
+  function countPrice(target) {
+    cancelAnimationFrame(priceRaf);
+    const from = shownPrice;
+    const start = performance.now();
+    const el = tEl('price');
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 600);
+      shownPrice = Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3)));
+      el.textContent = fmtPrice(t < 1 ? Math.round(shownPrice / 10) * 10 : target);
+      if (t < 1) priceRaf = requestAnimationFrame(step);
+      else shownPrice = target;
+    };
+    priceRaf = requestAnimationFrame(step);
+  }
+  function renderTicket() {
+    if (!ticket || !tEl) return;
+    const opt = f.service.selectedOptions[0];
+    const hasService = !!f.service.value;
+    setT('service', hasService ? f.service.value : '—', !hasService);
+    const mOpt = f.master.selectedOptions[0];
+    setT('master', f.master.value === 'any' ? 'Будь-який' : mOpt.querySelector('.opt__name').textContent, false);
+    const t = form.querySelector('.slot input:checked');
+    let when = '—';
+    if (f.date.value) {
+      when = new Date(f.date.value + 'T00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+      if (t) when += ', ' + t.value;
+    }
+    setT('when', when, !f.date.value);
+    const price = hasService ? Number(opt.querySelector('.opt__price').textContent.replace(/[^0-9]/g, '')) : 0;
+    if (price !== shownPrice) countPrice(price);
+    ticket.classList.toggle('is-filled', hasService || !!f.date.value || f.master.value !== 'any');
+  }
+  form.addEventListener('change', renderTicket);
+  f.master.addEventListener('change', updateSlots);
+
+  // ---------- «Побажання» росте разом із текстом (де браузер не вміє цього сам) ----------
+  if (!CSS.supports('field-sizing', 'content')) {
+    const grow = () => { f.note.style.height = 'auto'; f.note.style.height = f.note.scrollHeight + 'px'; };
+    f.note.addEventListener('input', grow);
+  }
+
+  // ---------- переходи з карток майстрів і прайсу ----------
+  document.querySelectorAll('[data-master]').forEach((a) => {
+    a.addEventListener('click', () => { f.master.value = a.dataset.master; updateSlots(); });
+  });
+  document.querySelectorAll('.services__row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const name = row.querySelector('.services__name').textContent.trim();
+      if ([...f.service.options].some((o) => o.value === name)) f.service.value = name;
+    });
+  });
+
+  // ---------- надсилання ----------
+  const masterGen = { ostap: 'Остапа', marko: 'Марка', taras: 'Тараса' };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = form.checkValidity() && !!f.date.value;
+    if (!ok) {
+      form.classList.add('was-tried');
+      error.hidden = false;
+      const first = form.querySelector(':invalid:not(fieldset)');
+      if (!f.date.value && (!first || first.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_PRECEDING)) btn.focus();
+      else if (first) first.focus();
+      return;
+    }
+    error.hidden = true;
+
+    const date = new Date(f.date.value + 'T00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+    const who = masterGen[f.master.value] ? ` до майстра ${masterGen[f.master.value]}` : '';
+    done.querySelector('.booking__done-name').textContent = ', ' + f.name.value.trim();
+    done.querySelector('.booking__done-text').textContent =
+      `Чекаємо вас ${date} о ${f.time.value}${who} на «${f.service.value}». ` +
+      `Ми зателефонуємо на ${f.phone.value.trim()}, щоб підтвердити запис.`;
+    const panel = form.closest('.booking__panel');
+    panel.style.minHeight = panel.offsetHeight + 'px';
+    panel.classList.add('is-done');
+    form.hidden = true;
+    done.hidden = false;
+    if (ticket) ticket.classList.add('is-done');
+    done.querySelector('.booking__again').focus();
+  });
+
+  done.querySelector('.booking__again').addEventListener('click', () => {
+    form.reset();
+    setDate('');
+    form.classList.remove('was-tried');
+    error.hidden = true;
+    done.hidden = true;
+    form.hidden = false;
+    const panel = form.closest('.booking__panel');
+    panel.style.minHeight = '';
+    panel.classList.remove('is-done');
+    if (ticket) ticket.classList.remove('is-done');
+    renderTicket();
+    f.name.focus();
+  });
 })();
   </script>
 </body>
