@@ -1,0 +1,146 @@
+# Налаштування адмінки Pages CMS (app.pagescms.org) для сайту барбершопу «Двір».
+# Тут описано, які поля бачить клієнт. Збережені зміни йдуть у content/*.json,
+# після чого Vercel сам збирає сайт (node build.js) і публікує його приблизно за хвилину.
+
+media:
+  - name: images
+    label: Фото
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  # ---------------------------------------------------------------- Головна сторінка
+  - name: home
+    label: Головна сторінка
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: hero
+        label: Перший екран
+        type: object
+        fields:
+          - { name: eyebrow, label: Підпис над заголовком, type: string, description: "Маленький золотий рядок над заголовком." }
+          - { name: title_1, label: "Заголовок — перший рядок", type: string, required: true, description: "Коротко: до 18 символів, інакше на телефоні рядок не вміститься." }
+          - { name: title_2, label: "Заголовок — другий рядок", type: string, description: "До 19 символів." }
+          - { name: text, label: Текст під заголовком, type: text, description: "Два короткі речення. Якщо змінилися ціни — оновіть їх і тут." }
+          - { name: button_main, label: Головна кнопка, type: string }
+          - { name: button_second, label: Друга кнопка, type: string }
+
+      - name: about
+        label: Про нас (прогулянка)
+        type: object
+        fields:
+          - name: steps
+            label: Зупинки
+            type: object
+            description: "Рівно чотири зупинки — вони прив'язані до кадрів анімації."
+            list: { min: 4, max: 4, collapsible: true }
+            fields:
+              - { name: eyebrow, label: Підпис, type: string }
+              - { name: title_1, label: "Заголовок — перший рядок", type: string }
+              - { name: title_2, label: "Заголовок — другий рядок", type: string }
+              - { name: text, label: Текст, type: text }
+          - { name: button, label: Кнопка на останній зупинці, type: string }
+
+      - name: services
+        label: Послуги й ціни
+        type: object
+        fields:
+          - { name: eyebrow, label: Підпис над заголовком, type: string }
+          - { name: title, label: Заголовок, type: string }
+          - { name: label, label: Рядок над прайсом, type: string }
+          - name: items
+            label: Послуги
+            type: object
+            list: { min: 1, collapsible: true }
+            fields:
+              - { name: name, label: Назва послуги, type: string, required: true }
+              - { name: time, label: Тривалість, type: string, description: "Наприклад: 60 хв" }
+              - { name: price, label: "Ціна, ₴", type: number, required: true, options: { min: 0 } }
+              - { name: featured, label: Виділити рядок золотом, type: boolean, default: false }
+              - { name: in_footer, label: Показувати у футері, type: boolean, default: false }
+          - { name: note, label: Примітка під прайсом, type: text }
+          - { name: photo, label: Фото ліворуч, type: image, options: { media: images } , description: "Вертикальне фото 4:5, WebP або JPG до 300 КБ, ширина 1200 px." }
+          - { name: photo_alt, label: Опис фото для Google і незрячих, type: string }
+
+      - name: barbers
+        label: Майстри
+        type: object
+        fields:
+          - { name: eyebrow, label: Підпис над заголовком, type: string }
+          - { name: title, label: Заголовок, type: string }
+          - name: items
+            label: Майстри
+            type: object
+            list: { min: 1, max: 3, collapsible: true }
+            description: "Сітка розрахована на трьох майстрів."
+            fields:
+              - { name: name, label: "Ім'я", type: string, required: true }
+              - { name: name_to, label: "Ім'я в кнопці «Записатися до …»", type: string, required: true, description: "Родовий відмінок: Остапа, Марка, Тараса." }
+              - { name: role, label: Спеціалізація, type: string }
+              - { name: text, label: Опис, type: text }
+              - { name: photo, label: Фото, type: image, options: { media: images }, description: "Горизонтальне фото 5:4, WebP або JPG до 150 КБ, ширина 1400 px." }
+              - { name: photo_alt, label: Опис фото для Google і незрячих, type: string }
+              - name: icon
+                label: Значок біля спеціалізації
+                type: select
+                options:
+                  values:
+                    - { name: razor, label: Бритва }
+                    - { name: clipper, label: Машинка }
+                    - { name: scissors, label: Ножиці }
+              - { name: face_x, label: "Обличчя на фото: по горизонталі, %", type: number, options: { min: 0, max: 100 }, description: "Де на фото обличчя (0 — лівий край, 100 — правий). Потрібно, лише якщо змінили фото." }
+              - { name: face_y, label: "Обличчя на фото: по вертикалі, %", type: number, options: { min: 0, max: 100 }, description: "0 — верх фото, 100 — низ." }
+
+      - name: booking
+        label: Запис
+        type: object
+        fields:
+          - { name: eyebrow, label: Підпис над заголовком, type: string }
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст під заголовком, type: text }
+          - { name: button, label: Кнопка надсилання, type: string }
+
+      - name: faq
+        label: Питання й відповіді
+        type: object
+        fields:
+          - { name: eyebrow, label: Підпис над заголовком, type: string }
+          - { name: title, label: Заголовок, type: string }
+          - name: items
+            label: Питання
+            type: object
+            list: { min: 1, collapsible: true }
+            fields:
+              - { name: question, label: Питання, type: string, required: true }
+              - { name: answer, label: Відповідь, type: text, required: true, description: "Коротко й прямо. Якщо змінилися ціни, адреса чи графік — оновіть і тут." }
+
+  # ---------------------------------------------------------------- Контакти
+  - name: contacts
+    label: Контакти й графік
+    type: file
+    path: content/contacts.json
+    format: json
+    fields:
+      - { name: address, label: Адреса, type: string }
+      - { name: address_note, label: Як знайти вхід, type: string }
+      - { name: phone, label: Телефон, type: string }
+      - { name: phone_note, label: Підпис під телефоном, type: string }
+      - { name: hours, label: Графік, type: string }
+      - { name: hours_note, label: Підпис під графіком, type: string }
+      - { name: menu_place, label: Рядок у мобільному меню, type: string }
+      - { name: footer_text, label: Опис у футері, type: text }
+
+  # ---------------------------------------------------------------- Пошук і прев'ю
+  - name: seo
+    label: Google і прев'ю посилань
+    type: file
+    path: content/seo.json
+    format: json
+    fields:
+      - { name: title, label: Заголовок у Google, type: string, description: "50–60 символів: що це, де і ціна." }
+      - { name: description, label: Опис у Google, type: text, description: "140–160 символів." }
+      - { name: share_title, label: Заголовок у прев'ю посилання, type: string, description: "Те, що видно, коли посиланням діляться в Telegram чи Viber." }
+      - { name: share_description, label: Опис у прев'ю посилання, type: text }
