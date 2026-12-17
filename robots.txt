@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kopchuk-creator.github.io/dvir-barbershop/sitemap.xml
+Sitemap: https://dvir-barbershop.vercel.app/sitemap.xml

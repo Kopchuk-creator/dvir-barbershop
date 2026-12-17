@@ -2,10 +2,18 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <!-- Головна адреса сайту тепер на Vercel. Стара адреса GitHub Pages одразу переводить сюди,
+       щоб старі посилання не ламалися, а для Google була одна адреса -->
+  <script>
+    if (location.hostname === 'kopchuk-creator.github.io') {
+      location.replace('https://dvir-barbershop.vercel.app' +
+        location.pathname.replace(/^\/dvir-barbershop/, '') + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Політика конфіденційності — барбершоп «Двір», Львів</title>
   <meta name="description" content="Які дані барбершоп «Двір» отримує через форму запису на сайті, навіщо, скільки їх зберігає і як попросити їх видалити.">
-  <link rel="canonical" href="https://kopchuk-creator.github.io/dvir-barbershop/privacy.html">
+  <link rel="canonical" href="https://dvir-barbershop.vercel.app/privacy.html">
   <!-- TODO: прибрати noindex, коли документ буде заповнено й перевірено юристом, і додати сторінку в sitemap.xml -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050505">

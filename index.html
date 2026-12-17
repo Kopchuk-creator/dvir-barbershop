@@ -2,20 +2,28 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <!-- Головна адреса сайту тепер на Vercel. Стара адреса GitHub Pages одразу переводить сюди,
+       щоб старі посилання не ламалися, а для Google була одна адреса -->
+  <script>
+    if (location.hostname === 'kopchuk-creator.github.io') {
+      location.replace('https://dvir-barbershop.vercel.app' +
+        location.pathname.replace(/^\/dvir-barbershop/, '') + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Барбершоп у Львові на Підзамчі: стрижка від 650 ₴ | «Двір»</title>
   <meta name="description" content="Барбершоп «Двір» на Підзамчі у Львові: чоловіча стрижка 650 ₴, фейд 750 ₴, борода 450 ₴. Запис онлайн на конкретну годину, без черги. Щодня 10:00–21:00.">
-  <link rel="canonical" href="https://kopchuk-creator.github.io/dvir-barbershop/">
+  <link rel="canonical" href="https://dvir-barbershop.vercel.app/">
   <meta name="theme-color" content="#050505">
 
   <!-- Прев'ю посилання в месенджерах і соцмережах -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Барбершоп «Двір»">
   <meta property="og:locale" content="uk_UA">
-  <meta property="og:url" content="https://kopchuk-creator.github.io/dvir-barbershop/">
+  <meta property="og:url" content="https://dvir-barbershop.vercel.app/">
   <meta property="og:title" content="Барбершоп у Львові на Підзамчі — «Двір»">
   <meta property="og:description" content="Чоловіча стрижка 650 ₴, фейд 750 ₴, борода 450 ₴. Запис онлайн на конкретну годину, без черги.">
-  <meta property="og:image" content="https://kopchuk-creator.github.io/dvir-barbershop/img/og-image.jpg">
+  <meta property="og:image" content="https://dvir-barbershop.vercel.app/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Хлопець після стрижки в кріслі барбершопу «Двір»">

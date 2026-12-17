@@ -2,14 +2,22 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <!-- Головна адреса сайту тепер на Vercel. Стара адреса GitHub Pages одразу переводить сюди,
+       щоб старі посилання не ламалися, а для Google була одна адреса -->
+  <script>
+    if (location.hostname === 'kopchuk-creator.github.io') {
+      location.replace('https://dvir-barbershop.vercel.app' +
+        location.pathname.replace(/^\/dvir-barbershop/, '') + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Сторінку не знайдено — барбершоп «Двір»</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050505">
-  <!-- шляхи від кореня сайту: GitHub Pages показує цю сторінку за будь-якою неіснуючою адресою -->
-  <link rel="icon" href="/dvir-barbershop/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/dvir-barbershop/apple-touch-icon.png">
-  <link rel="stylesheet" href="/dvir-barbershop/fonts/fonts.css">
+  <!-- шляхи від кореня сайту: Vercel показує цю сторінку за будь-якою неіснуючою адресою -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -70,13 +78,13 @@
 </head>
 <body>
   <main class="wrap">
-    <a class="logo" href="/dvir-barbershop/" aria-label="Барбершоп «Двір», на головну">
-      <img src="/dvir-barbershop/favicon.svg" alt="" width="64" height="64">
+    <a class="logo" href="/" aria-label="Барбершоп «Двір», на головну">
+      <img src="/favicon.svg" alt="" width="64" height="64">
     </a>
     <p class="code">Помилка 404</p>
     <h1>Такої сторінки немає</h1>
     <p>Можливо, посилання застаріло або в адресі помилка. Усе потрібне — на головній: ціни, майстри й запис.</p>
-    <a class="btn" href="/dvir-barbershop/">На головну</a>
+    <a class="btn" href="/">На головну</a>
   </main>
 </body>
 </html>
