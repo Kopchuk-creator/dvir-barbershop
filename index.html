@@ -2993,14 +2993,13 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         <!-- Фонове відео: барбер укладає стрижку. Без звуку, без кнопок,
              грає один раз і зупиняється на останньому кадрі (готова стрижка).
              playsinline — щоб на iPhone не відкривалося на весь екран.
-             Браузер бере перше джерело, яке підходить: на широкому екрані — чітке 1080p (10,3 МБ),
-             на телефоні — легке 720p (3,3 МБ), там різниці в чіткості майже не видно.
-             Звукову доріжку з файлів прибрано. poster — перший кадр (35 КБ), щоб не було чорного екрана.
-             TODO: стиснути hero-1080.mp4 до 3–5 МБ (команда ffmpeg — у списку для власника сайту). -->
+             Браузер бере перше джерело, яке підходить: на широкому екрані — 1080p (3,2 МБ),
+             на телефоні — 720p (1,6 МБ). Обидва стиснуті ffmpeg (H.264, CRF 23, faststart), без звуку.
+             poster — перший кадр (35 КБ), щоб не було чорного екрана. -->
         <video class="hero__video" autoplay muted playsinline preload="metadata"
                poster="img/hero-poster.webp?v=1" disablepictureinpicture aria-hidden="true">
-          <source src="video/hero-1080.mp4?v=2" type="video/mp4" media="(min-width: 861px)">
-          <source src="video/hero-720.mp4?v=2" type="video/mp4">
+          <source src="video/hero-1080.mp4?v=3" type="video/mp4" media="(min-width: 861px)">
+          <source src="video/hero-720.mp4?v=3" type="video/mp4">
         </video>
         <!-- Останній кадр відео окремим чітким фото. Коли відео дограє,
              воно плавно змінюється на це фото (js/hero-video.js), бо зупинений кадр відео виглядає розмитим. -->
