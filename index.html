@@ -2052,8 +2052,13 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   padding-bottom: 6px;
   scrollbar-width: thin;
   scrollbar-color: rgba(220, 189, 124, 0.3) transparent;
-  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+/* край тане лише з того боку, куди ще можна гортати (класи ставить скрипт) */
+.slots__track.can-right { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.slots__track.can-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
+.slots__track.can-left.can-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
 .slot { position: relative; scroll-snap-align: start; }
 .slot:has(input:disabled) { display: none; }
@@ -2474,6 +2479,116 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 }
 .reveal-on .booking.is-in .booking__ticket { opacity: 1; transform: none; }
 
+
+/* ===================== Футер: лого й опис, сайт, послуги, контакти; нижній рядок ===================== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ft {
+  position: relative;
+  padding: clamp(56px, 6vw, 96px) var(--pad-x) 26px;
+  border-top: 1px solid rgba(220, 189, 124, 0.16);
+  background: linear-gradient(180deg, #050505 0%, #0a0907 100%);
+  color: rgba(244, 241, 234, 0.7);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ft p { margin: 0; }
+.ft__h {
+  margin: 0 0 18px !important; font-size: 12px; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+}
+.ft__logo { display: inline-flex; align-items: center; gap: 14px; }
+.ft__name { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--white); }
+.ft__name small {
+  display: block; margin-top: 6px; font-family: var(--font-body); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+}
+.ft__links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ft__links a { color: rgba(244, 241, 234, 0.72); transition: color 0.2s; }
+.ft__links a:hover { color: var(--gold); }
+.ft__info { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ft__info li { display: flex; align-items: flex-start; gap: 12px; color: var(--white); }
+.ft__info small, .ft__info span small { display: block; font-size: 13px; color: rgba(244, 241, 234, 0.5); }
+.ft svg:not(.btn-gold__arrow):not([width]) {
+  flex: none; width: 20px; height: 20px; fill: none; stroke: var(--gold);
+  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.ft__info svg { margin-top: 3px; }
+.ft__soc { display: flex; gap: 10px; }
+.ft__soc-i {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(220, 189, 124, 0.35);
+}
+.ft__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
+  margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid rgba(220, 189, 124, 0.14);
+  font-size: 13px; color: rgba(244, 241, 234, 0.42);
+}
+.ft__note { margin-right: auto !important; }
+.ft__up {
+  display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+}
+.ft__up-btn { position: relative; display: block; width: 48px; height: 48px; border-radius: 50%; }
+/* кільце: тьмяна основа і золота обводка, що «малюється» при наведенні */
+.ft__up-ring { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+.ft__up-ring circle { fill: none; stroke-width: 1; }
+.ft__up-base { stroke: rgba(220, 189, 124, 0.3); }
+.ft__up-draw {
+  stroke: var(--gold); stroke-dasharray: 145; stroke-dashoffset: 145;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ft__up:hover .ft__up-draw, .ft__up:focus-visible .ft__up-draw { stroke-dashoffset: 0; }
+/* дві стрілки: при наведенні перша виїжджає вгору, друга заходить знизу */
+.ft__up-btn { overflow: hidden; }
+.ft__up-arrow {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.3s;
+}
+.ft__up-arrow svg { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ft__up-arrow--b { transform: translateY(100%); }
+.ft__up:hover .ft__up-arrow--a { transform: translateY(-100%); }
+.ft__up:hover .ft__up-arrow--b { transform: translateY(0); }
+.ft__up-text { transition: letter-spacing 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ft__up:hover .ft__up-text { letter-spacing: 0.24em; }
+/* злёт: кнопка заливається золотом, стрілка вилітає, угору тягнеться золотий слід */
+.ft__up-btn::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 214, 162, 0.35), rgba(220, 189, 124, 0) 70%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.ft__up.is-launch .ft__up-btn::before { opacity: 1; }
+.ft__up.is-launch .ft__up-arrow--a,
+.ft__up.is-launch .ft__up-arrow--b { transform: translateY(-160%); opacity: 0; transition-duration: 0.35s; }
+.ft__up::after {
+  content: ""; position: fixed; z-index: 60; pointer-events: none;
+  left: var(--ux, 50%); bottom: var(--uy, 0px); width: 2px; height: 0;
+  margin-left: -1px; border-radius: 2px;
+  background: linear-gradient(0deg, rgba(220, 189, 124, 0), #ecd6a2 70%, #fff4d6);
+  box-shadow: 0 0 12px rgba(236, 214, 162, 0.7);
+  opacity: 0;
+}
+.ft__up.is-launch::after { animation: up-trail 0.9s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes up-trail {
+  0% { height: 0; opacity: 1; }
+  55% { height: 70vh; opacity: 1; }
+  100% { height: 100vh; opacity: 0; transform: translateY(-30vh); }
+}
+
+/* бренд ліворуч і три колонки: сайт, послуги, контакти */
+.ft-a__grid {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+.ft-a__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.ft__desc { max-width: 22em; }
+@media (max-width: 960px) {
+  .ft-a__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-a__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .ft-a__grid { grid-template-columns: minmax(0, 1fr); }
+  .ft__note { margin-right: 0 !important; }
+}
   </style>
 </head>
 <body>
@@ -2505,10 +2620,11 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     </a>
 
     <nav class="nav" aria-label="Головне меню">
-      <!-- порядок як у структурі: 2 Про нас → 3 Послуги й ціни → 4 Майстри (запис — кнопка праворуч; «Як знайти» повернеться з футером) -->
+      <!-- порядок як у структурі: Про нас → Послуги й ціни → Майстри → Як знайти (футер); запис — кнопка праворуч -->
       <a href="#about">Про нас</a>
       <a href="#services">Послуги й ціни</a>
       <a href="#barbers">Майстри</a>
+      <a href="#contacts">Як знайти</a>
     </nav>
 
     <a class="btn-gold btn-gold--sm topbar__cta" href="#booking">Записатися</a>
@@ -2525,6 +2641,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       <li><a href="#about"><span class="menu__num">01</span><span class="menu__text">Про нас</span></a></li>
       <li><a href="#services"><span class="menu__num">02</span><span class="menu__text">Послуги й ціни</span></a></li>
       <li><a href="#barbers"><span class="menu__num">03</span><span class="menu__text">Майстри</span></a></li>
+      <li><a href="#contacts"><span class="menu__num">04</span><span class="menu__text">Як знайти</span></a></li>
     </ol>
     <div class="menu__footer">
       <a class="btn-gold" href="#booking">Записатися</a>
@@ -2972,6 +3089,58 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       </div>
     </section>
   </main>
+
+    <!-- Футер: лого, опис і соцмережі, сайт, послуги, контакти. Соцмережі — іконки без посилань (справжніх акаунтів немає) -->
+    <footer class="ft ft--a" id="contacts">
+      <div class="ft-a__grid">
+        <div class="ft-a__brand">
+          <a class="ft__logo" href="#top" aria-label="Барбершоп «Двір», на початок">
+            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="url(#gold-stroke)" stroke-width="2"/>
+            <circle cx="24" cy="24" r="18" fill="none" stroke="url(#gold-stroke)" stroke-width=".8"/>
+            <path d="M15 34V22a9 9 0 0 1 18 0v12" fill="none" stroke="url(#gold-stroke)" stroke-width="2"/>
+            <text x="24" y="31" text-anchor="middle" font-family="Yeseva One, serif" font-size="12" fill="url(#gold-stroke)">Д</text>
+          </svg>
+            <span class="ft__name">Двір<small>барбершоп</small></span>
+          </a>
+          <p class="ft__desc">Чоловічі стрижки, борода й гоління небезпечною бритвою — у тихому дворі на Підзамчі.</p>
+          <div class="ft__soc">
+            <span class="ft__soc-i" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></span>
+            <span class="ft__soc-i" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></span>
+          </div>
+        </div>
+        <div class="ft-a__col">
+          <p class="ft__h">Сайт</p>
+          <ul class="ft__links"><li><a href="#about">Про нас</a></li><li><a href="#services">Послуги й ціни</a></li><li><a href="#barbers">Майстри</a></li><li><a href="#booking">Запис</a></li></ul>
+        </div>
+        <div class="ft-a__col">
+          <p class="ft__h">Послуги</p>
+          <ul class="ft__links"><li><a href="#services">Чоловіча стрижка</a></li><li><a href="#services">Фейд</a></li><li><a href="#services">Стрижка + борода</a></li><li><a href="#services">Королівське гоління</a></li></ul>
+        </div>
+        <div class="ft-a__col">
+          <p class="ft__h">Контакти</p>
+          <ul class="ft__info">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>вул. Опришківська, 7, Львів<small>вхід через арку, двір праворуч</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>+380 67 314 27 08<small>дзвінки й Viber</small></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Щодня 10:00–21:00<small>останній запис о 20:00</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft__bar">
+        <p>© 2026 Барбершоп «Двір» · Львів, Підзамче</p>
+        <p class="ft__note">Навчальний проєкт: барбершоп вигаданий</p>
+        <!-- «Нагору»: при наведенні золоте кільце обводиться, а стрілка «прокручується»;
+             при натисканні стрілка злітає, лишаючи золотий слід, і сторінка плавно їде вгору -->
+        <a class="ft__up" href="#top">
+          <span class="ft__up-text">Нагору</span>
+          <span class="ft__up-btn" aria-hidden="true">
+            <svg class="ft__up-ring" viewBox="0 0 48 48" width="48" height="48"><circle class="ft__up-base" cx="24" cy="24" r="23"/><circle class="ft__up-draw" cx="24" cy="24" r="23"/></svg>
+            <span class="ft__up-arrow ft__up-arrow--a"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+            <span class="ft__up-arrow ft__up-arrow--b"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </footer>
 
   <!-- Мобільне меню: бургер → шторка (раніше js/menu.js) -->
   <script>
@@ -3605,8 +3774,22 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       input.disabled = off;
       if (off && input.checked) input.checked = false;
     });
+    slotEdges();
     renderTicket();
   }
+
+  // ---------- рядок часу: затухання країв лише там, куди ще можна гортати ----------
+  // function, а не const: updateSlots() може викликатися раніше за цей рядок
+  function slotEdges() {
+    const track = form.querySelector('.slots__track');
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    track.classList.toggle('can-left', track.scrollLeft > 2);
+    track.classList.toggle('can-right', track.scrollLeft < max - 2);
+  }
+  form.querySelector('.slots__track').addEventListener('scroll', slotEdges, { passive: true });
+  window.addEventListener('resize', slotEdges);
+  slotEdges();
 
   // ---------- картка «Ваш запис» ----------
   // var, а не const: updateSlots() може викликатися раніше, ніж виконається цей рядок
@@ -3720,6 +3903,48 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     if (ticket) ticket.classList.remove('is-done');
     renderTicket();
     f.name.focus();
+  });
+})();
+  </script>
+  <!-- «Нагору»: злёт стрілки з золотим слідом, потім плавна дорога вгору -->
+  <script>
+(function () {
+  const up = document.querySelector('.ft__up');
+  if (!up) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let busy = false;
+  up.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const logo = document.querySelector('.logo');
+    if (reduce.matches) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (logo) logo.focus({ preventScroll: true });
+      return;
+    }
+    busy = true;
+    // слід стартує точно з центру кнопки
+    const r = up.querySelector('.ft__up-btn').getBoundingClientRect();
+    up.style.setProperty('--ux', (r.left + r.width / 2) + 'px');
+    up.style.setProperty('--uy', (window.innerHeight - r.top - r.height / 2) + 'px');
+    up.classList.add('is-launch');
+    setTimeout(() => {
+      const from = window.scrollY;
+      const dur = Math.min(1800, 700 + from * 0.12);
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        window.scrollTo({ top: Math.round(from * (1 - ease(t))), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          up.classList.remove('is-launch');
+          busy = false;
+          if (logo) logo.focus({ preventScroll: true });
+        }
+      };
+      requestAnimationFrame(step);
+    }, 320);
   });
 })();
   </script>
