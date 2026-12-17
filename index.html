@@ -31,8 +31,29 @@
   <!-- TODO: мікророзмітка Schema.org (HairSalon) у форматі JSON-LD — додати лише з реальними даними
        клієнта: назва, адреса, телефон, графік, координати. Зараз барбершоп навчальний, дані вигадані. -->
 
-  <!-- GA4: вставити тег тут -->
-  <!-- Meta Pixel: вставити тут -->
+  <!-- Підтвердження права власності в Google Search Console -->
+  <meta name="google-site-verification" content="pZa2ZZ5-sOkLft7J-D8xYmdr09sLjq7AiRptRllO_cc">
+
+  <!-- Google Analytics 4 (ресурс «Сайт барбершопу Двір»). Подія generate_lead — після успішної заявки -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HFVEQKFMHM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HFVEQKFMHM');
+  </script>
+
+  <!-- Microsoft Clarity (проєкт «Барбершоп Двір»): записи сесій і теплові карти.
+       Маскування «Balanced» ховає введене в поля; блок подяки з ім'ям і телефоном позначено data-clarity-mask -->
+  <script>
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zupcns0mco');
+  </script>
+
+  <!-- Meta Pixel: вставити тут, якщо знадобиться реклама в Instagram / Facebook -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -2124,6 +2145,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   color: #e2a48f;
 }
 .booking__submit { margin-top: 28px; }
+.booking__submit[aria-busy="true"] { opacity: 0.7; cursor: progress; transform: none; }
 .booking__consent { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(244, 241, 234, 0.6); }
 .booking__consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .booking__consent a:hover { color: var(--gold); }
@@ -3051,9 +3073,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </svg>
 
         <div class="booking__panel">
-          <!-- TODO: форма зараз нікуди не надсилає дані (сайт навчальний) — лише показує подяку.
-               Для справжнього запису підключити сервіс прийому заявок (Formspree, Google Forms,
-               CRM салону або свій сервер). Токен Telegram-бота чи ключі API в цей файл НЕ вписувати:
+          <!-- Заявки: форма → Google Таблиця (Apps Script). Адреса — у LEADS_URL у скрипті форми,
+               код таблиці — _setup/apps-script.gs. Ключі API й паролі в цей файл НЕ вписувати:
                усе, що є в HTML і JS, бачить будь-хто. -->
           <form class="booking__form" novalidate>
             <!-- пастка для спам-ботів: людина цього поля не бачить і не заповнює -->
@@ -3160,7 +3181,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           </form>
 
           <!-- після надсилання: подяка замість форми -->
-          <div class="booking__done" role="status" hidden>
+          <div class="booking__done" role="status" data-clarity-mask="true" hidden>
             <p class="booking__eyebrow">Заявку прийнято</p>
             <h3 class="booking__form-title">Дякуємо<span class="booking__done-name"></span>!</h3>
             <p class="booking__form-sub booking__done-text"></p>
@@ -3956,23 +3977,17 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   });
 
   // ---------- надсилання ----------
+  // Заявка йде лише в Google Таблицю — через веб-застосунок Apps Script (код: _setup/apps-script.gs).
+  // Сюди — лише адреса веб-застосунку (https://script.google.com/macros/s/…/exec). Ключі й паролі тут НЕ зберігати:
+  // усе, що є в JS, бачить будь-хто. Порожня адреса — форма працює як демо й нічого не надсилає.
+  const LEADS_URL = '';
   const masterGen = { ostap: 'Остапа', marko: 'Марка', taras: 'Тараса' };
+  const masterName = { any: 'Будь-який', ostap: 'Остап', marko: 'Марко', taras: 'Тарас' };
+  const submitBtn = form.querySelector('.booking__submit');
+  const errorText = error.textContent;
+  let sending = false;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    // заповнене поле-пастка — це бот: показуємо подяку, але нічого не надсилаємо
-    const isBot = !!(form.elements.website && form.elements.website.value);
-    const ok = form.checkValidity() && !!f.date.value;
-    if (!ok) {
-      form.classList.add('was-tried');
-      error.hidden = false;
-      const first = form.querySelector(':invalid:not(fieldset)');
-      if (!f.date.value && (!first || first.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_PRECEDING)) btn.focus();
-      else if (first) first.focus();
-      return;
-    }
-    error.hidden = true;
-
+  function showDone() {
     const date = new Date(f.date.value + 'T00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
     const who = masterGen[f.master.value] ? ` до майстра ${masterGen[f.master.value]}` : '';
     done.querySelector('.booking__done-name').textContent = ', ' + f.name.value.trim();
@@ -3986,12 +4001,65 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     done.hidden = false;
     if (ticket) ticket.classList.add('is-done');
     done.querySelector('.booking__again').focus();
+  }
 
-    if (isBot) return;
-    // TODO: тут надіслати заявку в сервіс прийому заявок (див. коментар над формою)
-    // аналітика: подія успішної заявки (спрацює, коли GA4 / Meta Pixel буде підключено)
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service: f.service.value });
-    if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+  async function sendLead() {
+    const data = new URLSearchParams({
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      service: f.service.value,
+      master: masterName[f.master.value] || f.master.value,
+      date: f.date.value,
+      time: f.time.value,
+      note: f.note.value.trim(),
+      website: f.website ? f.website.value : '',
+      page: location.href,
+    });
+    // простий POST без заголовків — браузер не робить попереднього запиту, Apps Script його приймає
+    const res = await fetch(LEADS_URL, { method: 'POST', body: data });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) throw new Error('lead not saved');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    // заповнене поле-пастка — це бот: показуємо подяку, але нічого не надсилаємо
+    const isBot = !!(form.elements.website && form.elements.website.value);
+    const ok = form.checkValidity() && !!f.date.value;
+    error.textContent = errorText;
+    if (!ok) {
+      form.classList.add('was-tried');
+      error.hidden = false;
+      const first = form.querySelector(':invalid:not(fieldset)');
+      if (!f.date.value && (!first || first.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_PRECEDING)) btn.focus();
+      else if (first) first.focus();
+      return;
+    }
+    error.hidden = true;
+
+    if (isBot || !LEADS_URL) {
+      showDone();
+      return;
+    }
+
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    try {
+      await sendLead();
+      showDone();
+      // аналітика: подія успішної заявки (спрацює, коли GA4 / Meta Pixel буде підключено)
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service: f.service.value });
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+    } catch (err) {
+      error.textContent = 'Не вдалося надіслати заявку. Спробуйте ще раз за хвилину або зателефонуйте нам.';
+      error.hidden = false;
+    } finally {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute('aria-busy');
+    }
   });
 
   done.querySelector('.booking__again').addEventListener('click', () => {
