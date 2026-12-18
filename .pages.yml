@@ -116,6 +116,13 @@ content:
             fields:
               - { name: question, label: Питання, type: string, required: true }
               - { name: answer, label: Відповідь, type: text, required: true, description: "Коротко й прямо. Якщо змінилися ціни, адреса чи графік — оновіть і тут." }
+          - name: card
+            label: Картка «Не знайшли відповіді?» (ліворуч від питань на широкому екрані)
+            type: object
+            fields:
+              - { name: title, label: Заголовок, type: string }
+              - { name: text, label: Текст (один рядок), type: string }
+              - { name: button, label: Текст кнопки (веде до запису), type: string }
 
   # ---------------------------------------------------------------- Контакти
   - name: contacts

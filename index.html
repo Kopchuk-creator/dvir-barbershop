@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ЗГЕНЕРОВАНО з src/index.html і content/ командою «node build.js». Не редагуйте цей файл — зміни зникнуть. -->
+<!-- ШАБЛОН сторінки. Тексти, ціни, контакти й фото — у папці content/ (їх редагують у Pages CMS).
+     Готовий index.html збирає команда «node build.js» (на Vercel — автоматично). index.html вручну не редагувати. -->
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
@@ -3009,6 +3010,33 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .faq__icon::before, .faq__icon::after, .faq__item::details-content { transition: none; }
 }
+/* картка «Не знайшли відповіді?» — рамка як у «квитка» запису; на планшеті й телефоні її немає */
+.faq__card { display: none; }
+.faq__card-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--white);
+}
+.faq__card-text { margin: 0 0 24px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+/* від 1024 px — дві колонки ≈ 5/7: ліворуч заголовок і картка, праворуч питання на всю ширину колонки */
+@media (min-width: 1024px) {
+  .faq__inner {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(48px, 6vw, 120px);
+    align-items: start;
+  }
+  .faq__card {
+    display: block;
+    max-width: 440px;
+    padding: 28px 30px 30px;
+    border: 1px solid rgba(220, 189, 124, 0.28);
+  }
+  .faq__a { max-width: none; }
+}
 @media (max-width: 860px) {
   .faq__eyebrow { font-size: 12px; }
   .faq__q { padding: 18px 0; }
@@ -3158,6 +3186,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
       <div class="about__steps">
         <!-- data-frame — кадр, який показуємо цій зупинці, якщо анімації вимкнені -->
+
         <article class="about__step" data-frame="15">
           <div class="about__card">
             <p class="about__num" aria-hidden="true">01</p>
@@ -3170,6 +3199,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
           </div>
         </article>
+
         <article class="about__step" data-frame="47">
           <div class="about__card">
             <p class="about__num" aria-hidden="true">02</p>
@@ -3182,6 +3212,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
           </div>
         </article>
+
         <article class="about__step" data-frame="67">
           <div class="about__card">
             <p class="about__num" aria-hidden="true">03</p>
@@ -3194,6 +3225,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
           </div>
         </article>
+
         <article class="about__step" data-frame="90">
           <div class="about__card">
             <p class="about__num" aria-hidden="true">04</p>
@@ -3237,6 +3269,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           </header>
           <p class="services__label"><span>Стрижки · Борода · Гоління</span></p>
           <ul class="services__list">
+
           <li class="services__item">
             <a class="services__row" href="#booking">
               <span class="services__name">Чоловіча стрижка</span>
@@ -3244,6 +3277,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="services__price">650&nbsp;₴</span>
             </a>
           </li>
+
           <li class="services__item">
             <a class="services__row" href="#booking">
               <span class="services__name">Фейд</span>
@@ -3251,6 +3285,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="services__price">750&nbsp;₴</span>
             </a>
           </li>
+
           <li class="services__item">
             <a class="services__row" href="#booking">
               <span class="services__name">Дитяча стрижка</span>
@@ -3258,6 +3293,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="services__price">500&nbsp;₴</span>
             </a>
           </li>
+
           <li class="services__item">
             <a class="services__row" href="#booking">
               <span class="services__name">Моделювання бороди</span>
@@ -3265,6 +3301,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="services__price">450&nbsp;₴</span>
             </a>
           </li>
+
           <li class="services__item">
             <a class="services__row" href="#booking">
               <span class="services__name">Королівське гоління</span>
@@ -3272,6 +3309,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               <span class="services__price">650&nbsp;₴</span>
             </a>
           </li>
+
           <li class="services__item services__item--featured">
             <a class="services__row" href="#booking">
               <span class="services__name">Стрижка + борода</span>
@@ -3298,6 +3336,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         <h2 class="barbers__title" id="barbers-title"><span>Оберіть свого барбера</span></h2>
       </header>
       <div class="barbers__list">
+
         <article class="barber barber--razor" style="--fxn: .38; --fyn: .29;">
           <figure class="barber__photo">
             <img src="images/barber-ostap.webp?v=e0ce56e2" alt="Остап, барбер «Двору», майстер класичних стрижок і гоління бритвою"
@@ -3319,6 +3358,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             </a>
           </div>
         </article>
+
         <article class="barber barber--clipper" style="--fxn: .46; --fyn: .295;">
           <figure class="barber__photo">
             <img src="images/barber-marko.webp?v=f84f0b3c" alt="Марко, барбер «Двору», майстер фейдів"
@@ -3340,6 +3380,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             </a>
           </div>
         </article>
+
         <article class="barber barber--scissors" style="--fxn: .335; --fyn: .27;">
           <figure class="barber__photo">
             <img src="images/barber-taras.webp?v=c7783dfc" alt="Тарас, барбер «Двору», майстер з моделювання бороди"
@@ -3420,11 +3461,17 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
                 <select name="service" required>
                   <button type="button"><selectedcontent></selectedcontent></button>
                   <option value="" selected disabled>Оберіть послугу</option>
+
                   <option value="Чоловіча стрижка"><span class="opt__name">Чоловіча стрижка</span> <span class="opt__price">650&nbsp;₴</span></option>
+
                   <option value="Фейд"><span class="opt__name">Фейд</span> <span class="opt__price">750&nbsp;₴</span></option>
+
                   <option value="Дитяча стрижка"><span class="opt__name">Дитяча стрижка</span> <span class="opt__price">500&nbsp;₴</span></option>
+
                   <option value="Моделювання бороди"><span class="opt__name">Моделювання бороди</span> <span class="opt__price">450&nbsp;₴</span></option>
+
                   <option value="Королівське гоління"><span class="opt__name">Королівське гоління</span> <span class="opt__price">650&nbsp;₴</span></option>
+
                   <option value="Стрижка + борода"><span class="opt__name">Стрижка + борода</span> <span class="opt__price">1&nbsp;000&nbsp;₴</span></option>
 
                 </select>
@@ -3434,8 +3481,11 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
                 <select name="master">
                   <button type="button"><selectedcontent></selectedcontent></button>
                   <option value="any"><span class="opt__ava opt__ava--any" aria-hidden="true">✦</span><span class="opt__name">Будь-який</span> <span class="opt__hint">перший вільний майстер</span></option>
+
                   <option value="1"><img class="opt__ava" src="images/barber-ostap.webp?v=e0ce56e2" alt="" width="30" height="30" loading="lazy" decoding="async" style="object-position: 38% 20%;"><span class="opt__name">Остап</span></option>
+
                   <option value="2"><img class="opt__ava" src="images/barber-marko.webp?v=f84f0b3c" alt="" width="30" height="30" loading="lazy" decoding="async" style="object-position: 46% 20.5%;"><span class="opt__name">Марко</span></option>
+
                   <option value="3"><img class="opt__ava" src="images/barber-taras.webp?v=c7783dfc" alt="" width="30" height="30" loading="lazy" decoding="async" style="object-position: 33.5% 18%;"><span class="opt__name">Тарас</span></option>
 
                 </select>
@@ -3519,41 +3569,58 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     <!-- Питання й відповіді: короткі прямі відповіді для людей і ШІ-помічників (лише факти з сайту) -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__inner">
-        <header class="faq__head">
-          <p class="faq__eyebrow">Питання й відповіді</p>
-          <h2 class="faq__title" id="faq-title"><span>Часті питання</span></h2>
-        </header>
+        <!-- ліва колонка (від 1024 px): заголовок і картка «Не знайшли відповіді?»; на планшеті й телефоні — лише заголовок -->
+        <div class="faq__side">
+          <header class="faq__head">
+            <p class="faq__eyebrow">Питання й відповіді</p>
+            <h2 class="faq__title" id="faq-title"><span>Часті питання</span></h2>
+          </header>
+          <div class="faq__card">
+            <p class="faq__card-title">Не знайшли відповіді?</p>
+            <p class="faq__card-text">Майстер передзвонить і все підкаже.</p>
+            <a class="btn-gold" href="#booking">
+              Записатися
+              <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
         <ul class="faq__list">
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Скільки коштує чоловіча стрижка?<span class="faq__icon" aria-hidden="true"></span></summary>
               <p class="faq__a">Чоловіча стрижка — 650&nbsp;₴, фейд — 750&nbsp;₴, стрижка з бородою — 1&nbsp;000&nbsp;₴. Ціну майстер називає до початку, і після стрижки вона не змінюється.</p>
             </details>
           </li>
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Скільки триває стрижка?<span class="faq__icon" aria-hidden="true"></span></summary>
               <p class="faq__a">Близько години. Стрижка з бородою займає півтори години, борода окремо — 40 хвилин.</p>
             </details>
           </li>
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Що таке фейд?<span class="faq__icon" aria-hidden="true"></span></summary>
               <p class="faq__a">Стрижка з плавним переходом від майже нуля на скронях і потилиці до довжини зверху. Її робить Марко, триває 60 хвилин, коштує 750&nbsp;₴.</p>
             </details>
           </li>
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Чи стрижете дітей?<span class="faq__icon" aria-hidden="true"></span></summary>
               <p class="faq__a">Так. Дитяча стрижка триває 45 хвилин і коштує 500&nbsp;₴.</p>
             </details>
           </li>
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Як записатися?<span class="faq__icon" aria-hidden="true"></span></summary>
               <p class="faq__a">Через форму на сайті: оберіть послугу, майстра, дату й час. Майстер передзвонить і підтвердить запис.</p>
             </details>
           </li>
+
           <li>
             <details class="faq__item">
               <summary class="faq__q">Як вас знайти?<span class="faq__icon" aria-hidden="true"></span></summary>
