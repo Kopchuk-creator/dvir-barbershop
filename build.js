@@ -64,7 +64,7 @@ const ICONS = {
 };
 
 // ---------- готуємо дані для шаблону ----------
-const ABOUT_FRAMES = [30, 95, 135, 180]; // кадри «прогулянки», до яких прив'язані чотири зупинки
+const ABOUT_FRAMES = [15, 47, 67, 90]; // кадри «прогулянки» (0–90), до яких прив'язані чотири зупинки
 if (home.about.steps.length !== 4) throw new Error('У блоці «Про нас» має бути рівно 4 зупинки');
 home.about.steps.forEach((st, i) => {
   st.frame = ABOUT_FRAMES[i];
@@ -92,7 +92,58 @@ home.barbers.items.forEach((b, i) => {
 const masterGen = {}, masterName = { any: 'Будь-який' };
 home.barbers.items.forEach((b) => { masterGen[b.id] = b.name_to || b.name; masterName[b.id] = b.name; });
 
+// ---------- мікророзмітка Schema.org (JSON-LD) ----------
+const SITE = 'https://dvir-barbershop.vercel.app/';
+const plain = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+
+function buildJsonLd() {
+  // адреса: «вул. Опришківська, 7, Львів» → вулиця й місто (місто — після останньої коми)
+  const addr = plain(contacts.address);
+  const cut = addr.lastIndexOf(',');
+  const street = cut > 0 ? addr.slice(0, cut).trim() : addr;
+  const city = cut > 0 ? addr.slice(cut + 1).trim() : '';
+  // графік: «Щодня 10:00–21:00» → «Mo-Su 10:00-21:00»
+  const hm = plain(contacts.hours).match(/(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/);
+  const days = 'Mo-Su'; // барбершоп працює щодня; якщо з'являться вихідні — змініть тут (наприклад, 'Mo-Sa')
+  const prices = home.services.items.map((it) => Number(it.price)).filter((n) => n > 0);
+
+  const business = {
+    '@context': 'https://schema.org',
+    // у словнику Schema.org немає типу BarberShop — найближчий точний тип HairSalon
+    '@type': 'HairSalon',
+    name: 'Барбершоп «Двір»',
+    description: plain(seo.description),
+    url: SITE,
+    image: SITE + 'images/og-image.jpg',
+    telephone: plain(contacts.phone).replace(/[^\d+]/g, ''),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: street,
+      ...(city ? { addressLocality: city } : {}),
+      addressCountry: 'UA',
+    },
+    ...(hm ? { openingHours: `${days} ${hm[1].padStart(5, '0')}-${hm[2].padStart(5, '0')}` } : {}),
+    ...(prices.length ? { priceRange: `${Math.min(...prices)}–${Math.max(...prices)} UAH` } : {}),
+  };
+
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: home.faq.items.map((q) => ({
+      '@type': 'Question',
+      name: plain(q.question),
+      acceptedAnswer: { '@type': 'Answer', text: plain(q.answer) },
+    })),
+  };
+
+  // «<» усередині <script> екрануємо, щоб текст із адмінки не міг закрити тег
+  const tag = (obj) => '  <script type="application/ld+json">\n' +
+    JSON.stringify(obj, null, 2).replace(/</g, '\\u003c').replace(/^/gm, '  ') + '\n  </script>';
+  return tag(business) + '\n' + tag(faq);
+}
+
 const view = {
+  jsonld: buildJsonLd(),
   home, contacts, seo,
   footer_services: home.services.items.filter((it) => it.in_footer),
   js_master_gen: JSON.stringify(masterGen),

@@ -38,8 +38,9 @@
   <!-- Заставка відео першого екрана — найперша картинка, яку бачить людина -->
   <link rel="preload" as="image" href="images/hero-poster.webp?v=1" fetchpriority="high">
 
-  <!-- TODO: мікророзмітка Schema.org (HairSalon) у форматі JSON-LD — додати лише з реальними даними
-       клієнта: назва, адреса, телефон, графік, координати. Зараз барбершоп навчальний, дані вигадані. -->
+  <!-- Мікророзмітка Schema.org (JSON-LD): барбершоп і питання-відповіді. Генерує build.js
+       з content/contacts.json і content/home.json — оновлюється разом із текстами в адмінці. -->
+{{{ jsonld }}}
 
   <!-- Підтвердження права власності в Google Search Console -->
   <meta name="google-site-verification" content="pZa2ZZ5-sOkLft7J-D8xYmdr09sLjq7AiRptRllO_cc">
@@ -978,6 +979,12 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   text-transform: uppercase;
   color: rgba(244, 241, 234, 0.5);
 }
+/* підписи «Львів · Підзамче» і «Гортайте…» тануть, коли поруч з'являється картка з текстом (скрипт ставить .is-hidden) */
+.about__place,
+.about__cue { transition: opacity 0.45s ease; }
+.about__place.is-hidden,
+.about__cue.is-hidden { opacity: 0; }
+
 .about__place::before {
   content: "";
   width: 36px;
@@ -2300,6 +2307,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 .booking__submit { margin-top: 28px; }
 .booking__submit[aria-busy="true"] { opacity: 0.7; cursor: progress; transform: none; }
 .booking__consent { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(244, 241, 234, 0.6); }
+.booking__demo + .booking__consent { margin-top: 4px; }
 .booking__consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .booking__consent a:hover { color: var(--gold); }
 .booking__done .booking__form-sub { margin-bottom: 26px; }
@@ -2379,10 +2387,11 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     min-height: 110svh;
     padding-bottom: 7vh;
   }
+  /* затемнення сильніше зверху: текст високих карток лягає на світлу стіну двору */
   .about__shade {
     background:
-      linear-gradient(180deg, var(--black) 0%, rgba(5, 5, 5, 0) 14%),
-      linear-gradient(0deg, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.75) 34%, rgba(5, 5, 5, 0) 62%);
+      linear-gradient(180deg, var(--black) 0%, rgba(5, 5, 5, 0.72) 12%, rgba(5, 5, 5, 0.38) 30%, rgba(5, 5, 5, 0) 46%),
+      linear-gradient(0deg, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.78) 38%, rgba(5, 5, 5, 0.2) 66%, rgba(5, 5, 5, 0) 80%);
   }
   /* шкала: лише крапки без назв, угорі праворуч над текстом */
   .about__rail {
@@ -2724,6 +2733,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid rgba(220, 189, 124, 0.35);
 }
+/* поки немає справжніх акаунтів — іконки приглушені й не реагують на мишку */
+.ft__soc-i { opacity: 0.4; cursor: default; pointer-events: none; }
 .ft__bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
   margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid rgba(220, 189, 124, 0.14);
@@ -3051,11 +3062,11 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
          залежно від прокрутки. Блок із камерою «прилипає» до екрана, а текстові зупинки
          пропливають поверх. d-*.webp — широкий кадр, m-*.webp — вертикальний для телефона. -->
     <section class="about" id="about" aria-labelledby="about-title"
-             data-frames="181" data-path="video/walk/frames/" data-v="6">
+             data-frames="91" data-path="video/walk/frames/" data-v="7">
       <div class="about__sticky">
         <picture>
-          <source media="(orientation: portrait)" srcset="video/walk/frames/m-000.webp?v=6">
-          <img class="about__poster" src="video/walk/frames/d-000.webp?v=6" alt="Арка старого будинку на Підзамчі у Львові, вхід у двір барбершопу"
+          <source media="(orientation: portrait)" srcset="video/walk/frames/m-000.webp?v=7">
+          <img class="about__poster" src="video/walk/frames/d-000.webp?v=7" alt="Арка старого будинку на Підзамчі у Львові, вхід у двір барбершопу"
                width="1920" height="1080" loading="lazy" decoding="async">
         </picture>
         <canvas class="about__canvas" aria-hidden="true"></canvas>
@@ -3172,8 +3183,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     </section>
 
     <!-- Запис і як знайти (за референсом користувача): ліворуч як дійти й контакти
-         з тонкими золотими іконками, праворуч форма запису. Сайт навчальний — заявка нікуди
-         не надсилається, форма лише показує подяку. Кнопки «Записатися до …» у картках
+         з тонкими золотими іконками, праворуч форма запису. Заявка йде в Google Таблицю «Заявки Двір»
+         через Apps Script (адреса — LEADS_URL у скрипті форми). Кнопки «Записатися до …» у картках
          майстрів і рядки прайсу одразу обирають майстра чи послугу у формі.
          Адреса, телефон і графік вигадані (барбершоп навчальний). Телефон навмисно без tel:-посилання:
          вигаданий номер може належати реальній людині. Соцмережі — href="#", без вигаданих акаунтів. -->
@@ -3301,6 +3312,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
               {{ home.booking.button }}
               <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
+            <p class="booking__consent booking__demo">Навчальний проєкт: барбершоп вигаданий</p>
             <p class="booking__consent">Натискаючи кнопку, ви погоджуєтесь з <a href="privacy.html">політикою конфіденційності</a>.</p>
           </form>
 
@@ -3353,8 +3365,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           <p class="ft__desc">{{ contacts.footer_text }}</p>
           <!-- TODO: соцмережі — замінити на посилання <a href="https://…" target="_blank" rel="noopener noreferrer"> на справжні акаунти -->
           <div class="ft__soc">
-            <span class="ft__soc-i" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></span>
-            <span class="ft__soc-i" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></span>
+            <span class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></span>
+            <span class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></span>
           </div>
         </div>
         <div class="ft-a__col">
@@ -3568,7 +3580,12 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   const PATH = section.dataset.path || '';
   const VER = section.dataset.v || '1';
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Легкий режим: «зменшити рух», «заощадження трафіку» або дуже повільна мережа (2g).
+  // 3g не рахуємо: браузери часто так оцінюють і звичайний Wi-Fi.
+  // Тоді 91 кадр не вантажимо, а на кожній зупинці показуємо один кадр.
+  const conn = navigator.connection || {};
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
   const portraitMq = window.matchMedia('(orientation: portrait)');
   const frameUrl = (set, i) => `${PATH}${set}-${String(i).padStart(3, '0')}.webp?v=${VER}`;
 
@@ -3791,6 +3808,42 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   }
 })();
   </script>
+  <!-- «Про нас»: підписи не наїжджають на картки з текстом -->
+  <script>
+(function () {
+  const section = document.querySelector('.about');
+  if (!section) return;
+  const place = section.querySelector('.about__place');
+  const cue = section.querySelector('.about__cue');
+  const steps = Array.from(section.querySelectorAll('.about__step'));
+  if (!steps.length) return;
+  const GAP = 24;
+  const near = (a, b) => a.left < b.right + GAP && a.right > b.left - GAP && a.top < b.bottom + GAP && a.bottom > b.top - GAP;
+  let raf = 0;
+
+  function check() {
+    raf = 0;
+    // «Львів · Підзамче» (лише на широкому екрані): ховаємо, коли поруч видима картка
+    if (place && place.offsetParent) {
+      const pr = place.getBoundingClientRect();
+      const hit = steps.some((st) => st.classList.contains('is-active') &&
+        near(st.querySelector('.about__card').getBoundingClientRect(), pr));
+      place.classList.toggle('is-hidden', hit);
+    }
+    // «Гортайте…»: ховаємо, щойно перша картка починає з'являтися (трохи раніше, ніж вона стане видимою)
+    if (cue) {
+      const top = steps[0].getBoundingClientRect().top;
+      cue.classList.toggle('is-hidden', top < window.innerHeight * 0.6 + 40);
+    }
+  }
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(check); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  // картка стає видимою з невеликою затримкою після прокрутки — перевіряємо і тоді
+  steps.forEach((st) => new MutationObserver(schedule).observe(st, { attributes: true, attributeFilter: ['class'] }));
+  check();
+})();
+  </script>
   <!-- «Майстри»: на телефоні (без наведення) знак струшується, а фото блищить, коли картка з'являється на екрані -->
   <script>
 (function () {
@@ -3820,7 +3873,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   document.querySelectorAll('.services__item').forEach((el, i) => el.style.setProperty('--i', i));
   document.querySelectorAll('.barber').forEach((el, i) => el.style.setProperty('--i', i));
 
-  // ціни відлічуються від нуля до своєї суми, кожна у свій момент
+  // ціни відлічуються від нуля до своєї суми, кожна у свій момент.
+  // t обмежене 0…1: мітка першого кадру буває трохи меншою за start — без цього ціна на мить ставала мінусовою
   function countUp(el, delay) {
     const target = Number(el.textContent.replace(/[^0-9]/g, ''));
     const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₴';
@@ -3829,7 +3883,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       const start = performance.now();
       const dur = 900;
       const step = (now) => {
-        const t = Math.min(1, (now - start) / dur);
+        const t = Math.min(1, Math.max(0, (now - start) / dur));
         const eased = 1 - Math.pow(1 - t, 3);
         el.textContent = fmt(Math.round(target * eased / 10) * 10);
         if (t < 1) requestAnimationFrame(step);
@@ -3888,8 +3942,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   document.querySelectorAll('.services, .barbers, .booking').forEach((s) => io.observe(s));
 })();
   </script>
-  <!-- «Запис»: свій календар, віконця часу із «зайнятими» слотами, перевірка полів і подяка
-       (сайт навчальний — заявка нікуди не надсилається). Кнопки «Записатися до …» і рядки
+  <!-- «Запис»: свій календар, віконця часу із «зайнятими» слотами, перевірка полів, надсилання
+       заявки в Google Таблицю (LEADS_URL) і подяка. Кнопки «Записатися до …» і рядки
        прайсу одразу обирають майстра чи послугу -->
   <script>
 (function () {
@@ -4074,7 +4128,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     const start = performance.now();
     const el = tEl('price');
     const step = (now) => {
-      const t = Math.min(1, (now - start) / 600);
+      const t = Math.min(1, Math.max(0, (now - start) / 600));
       shownPrice = Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3)));
       el.textContent = fmtPrice(t < 1 ? Math.round(shownPrice / 10) * 10 : target);
       if (t < 1) priceRaf = requestAnimationFrame(step);
@@ -4250,7 +4304,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       const dur = Math.min(1800, 700 + from * 0.12);
       const start = performance.now();
       const step = (now) => {
-        const t = Math.min(1, (now - start) / dur);
+        const t = Math.min(1, Math.max(0, (now - start) / dur));
         window.scrollTo({ top: Math.round(from * (1 - ease(t))), behavior: 'instant' });
         if (t < 1) requestAnimationFrame(step);
         else {
