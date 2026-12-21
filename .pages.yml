@@ -50,7 +50,6 @@ content:
         fields:
           - { name: eyebrow, label: Підпис над заголовком, type: string }
           - { name: title, label: Заголовок, type: string }
-          - { name: label, label: Рядок над прайсом, type: string }
           - name: items
             label: Послуги
             type: object
@@ -61,7 +60,6 @@ content:
               - { name: price, label: "Ціна, ₴", type: number, required: true, options: { min: 0 } }
               - { name: featured, label: Виділити рядок золотом, type: boolean, default: false }
               - { name: in_footer, label: Показувати у футері, type: boolean, default: false }
-          - { name: note, label: Примітка під прайсом, type: text }
           - { name: photo, label: Фото ліворуч, type: image, options: { media: images } , description: "Вертикальне фото 4:5, WebP або JPG до 300 КБ, ширина 1200 px." }
           - { name: photo_alt, label: Опис фото для Google і незрячих, type: string }
 
@@ -122,7 +120,16 @@ content:
             fields:
               - { name: title, label: Заголовок, type: string }
               - { name: text, label: Текст (один рядок), type: string }
-              - { name: button, label: Текст кнопки (веде до запису), type: string }
+              - { name: button, label: Текст кнопки (відкриває вікно «Зворотний дзвінок»), type: string }
+          - name: callback
+            label: Вікно «Зворотний дзвінок» (відкривається з картки)
+            type: object
+            fields:
+              - { name: eyebrow, label: Підпис над заголовком, type: string }
+              - { name: title, label: Заголовок, type: string }
+              - { name: text, label: Текст під заголовком, type: text }
+              - { name: button, label: Текст кнопки надсилання, type: string }
+              - { name: done_text, label: Текст після надсилання, type: string, description: "Показується під «Дякуємо, <ім'я>!»." }
 
   # ---------------------------------------------------------------- Контакти
   - name: contacts

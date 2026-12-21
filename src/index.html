@@ -887,111 +887,9 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   pointer-events: none;
 }
 
-/* шкала шляху праворуч: назви зупинок, крапки на тонкій лінії.
-   --rail (0…1) — до якої зупинки дійшло золото, ставить js/about-walk.js */
-.about__rail {
-  --rail: 0;
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  right: var(--pad-x);
-  margin: 0;
-  padding: 0 26px 0 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 44px;
-  transform: translateY(-50%);
-}
-/* лінія: тьмяна основа і золото поверх */
-.about__rail::before,
-.about__rail::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  right: 3px;
-  width: 1px;
-  background: rgba(220, 189, 124, 0.22);
-}
-.about__rail::after {
-  background: linear-gradient(180deg, #c9a463, #e8d3a0);
-  transform: scaleY(var(--rail));
-  transform-origin: top;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.about__rail li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.5);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-  transition: color 0.5s ease;
-}
-.about__rail span {
-  color: rgba(220, 189, 124, 0.55);
-  font-variant-numeric: tabular-nums;
-  transition: color 0.5s ease;
-}
-.about__rail b { font-weight: inherit; }
-/* крапка зупинки — по центру лінії */
-.about__rail li::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  right: -26px;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(220, 189, 124, 0.55);
-  border-radius: 50%;
-  background: var(--black);
-  transform: translateY(-50%);
-  transition: background-color 0.5s ease, box-shadow 0.5s ease;
-}
-.about__rail li.is-done::after { background: var(--gold); }
-.about__rail li.is-active { color: var(--white); }
-.about__rail li.is-active span { color: var(--gold); }
-.about__rail li.is-active::after {
-  background: var(--gold);
-  box-shadow: 0 0 0 5px rgba(220, 189, 124, 0.16);
-}
-
-/* підпис місця в лівому нижньому куті, як титр у кіно */
-.about__place {
-  position: absolute;
-  z-index: 3;
-  left: var(--pad-x);
-  bottom: 40px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.5);
-}
-/* підписи «Львів · Підзамче» і «Гортайте…» тануть, коли поруч з'являється картка з текстом (скрипт ставить .is-hidden) */
-.about__place,
+/* «Гортайте…» тане, коли перша картка з текстом підходить ближче (скрипт ставить .is-hidden) */
 .about__cue { transition: opacity 0.45s ease; }
-.about__place.is-hidden,
 .about__cue.is-hidden { opacity: 0; }
-
-.about__place::before {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.6;
-}
 
 /* підказка внизу по центру: тане в перші відсотки прокрутки */
 .about__cue {
@@ -1215,40 +1113,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   color: transparent;
 }
 
-/* «Прайс» між тонкими лініями з ромбами — як у старих прейскурантах */
-.services__label {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.services__label::before,
-.services__label::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(220, 189, 124, 0), rgba(220, 189, 124, 0.6));
-}
-.services__label::after { transform: scaleX(-1); }
-.services__label span {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.services__label span::before,
-.services__label span::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-
 .services__list {
   margin: 0;
   padding: 0;
@@ -1355,14 +1219,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   pointer-events: none;
 }
 
-.services__note {
-  margin: clamp(16px, 2.8vh, 28px) 0 0;
-  max-width: 34em;
-  font-size: 14px;
-  line-height: 1.7;
-  color: rgba(244, 241, 234, 0.55);
-}
-
 /* Низький екран ноутбука: тривалість стає поруч із назвою, а не під нею —
    рядки прайсу нижчі, і вся секція влазить в один екран */
 @media (max-height: 820px) and (min-width: 861px) {
@@ -1376,7 +1232,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   .services__price { grid-column: 3; grid-row: 1 / span 2; }
   .services__name { font-size: 17px; }
   .services__price { font-size: 26px; }
-  .services__note { font-size: 13px; }
 }
 
 /* ===== Майстри ===== */
@@ -1652,18 +1507,25 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
 /* ---------- картка «Ваш запис» на фото: збирається наживо, поки заповнюють форму ---------- */
 .booking__ticket {
+  /* по центру видимої частини фото: фото займає праву половину блоку (діагональ ділить його навпіл) */
   position: absolute;
-  right: clamp(18px, 2.4vw, 36px);
-  top: clamp(18px, 2.4vw, 36px);   /* угорі, на дзеркалі — інструменти внизу лишаються відкритими */
+  left: 75%;
+  top: 50%;
+  translate: -50% -50%;
   z-index: 1;
-  width: min(280px, calc(100% - 2 * var(--d) - 48px));
-  padding: 20px 22px 18px;
-  border: 1px solid rgba(220, 189, 124, 0.28);
-  background: rgba(5, 5, 5, 0.58);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1);
-  backdrop-filter: blur(12px) saturate(1.1);
+  /* великий майже квадратний «квиток» — ≈ 80% ширини видимого фото, щоб не губився на ньому */
+  display: flex;
+  flex-direction: column;
+  width: clamp(320px, 38%, 520px);
+  aspect-ratio: 1 / 0.92;
+  padding: clamp(28px, 2.8vw, 44px);
+  border: 1px solid rgba(220, 189, 124, 0.4);
+  background: rgba(5, 5, 5, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
   color: rgba(244, 241, 234, 0.82);
-  font-size: 13px;
+  font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.5;
 }
 .booking__ticket-head {
@@ -1671,8 +1533,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 0 14px;
-  font-size: 11px;
+  margin: 0;
+  font-size: clamp(12px, 0.95vw, 14px);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1680,8 +1542,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 }
 /* крапка «наживо»: світиться, коли щось уже обрано */
 .booking__ticket-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: rgba(220, 189, 124, 0.3);
   transition: background 0.4s, box-shadow 0.4s;
@@ -1692,11 +1554,29 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   animation: ticket-dot 2.4s ease-in-out infinite;
 }
 @keyframes ticket-dot { 50% { box-shadow: 0 0 0 7px rgba(220, 189, 124, 0), 0 0 16px rgba(220, 189, 124, 0.9); } }
-.booking__ticket dl { display: grid; gap: 8px; margin: 0; }
+/* послуга великим шрифтом — під заголовком картки */
+.booking__ticket-main { margin: clamp(18px, 2vw, 28px) 0 0; padding-bottom: clamp(16px, 1.6vw, 22px); border-bottom: 1px solid rgba(220, 189, 124, 0.16); }
+.booking__ticket-service {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.2;
+  color: var(--white);
+}
+.booking__ticket-meta { margin: 6px 0 0; font-size: 0.85em; color: var(--gold); }
+.booking__ticket-service.is-empty { color: rgba(244, 241, 234, 0.35); }
+.booking__ticket-meta.is-empty { color: rgba(244, 241, 234, 0.3); }
+.booking__ticket-service.is-new,
+.booking__ticket-meta.is-new { animation: ticket-new 0.9s ease; }
+/* рядки — посередині картки, підсумок — унизу */
+.booking__ticket dl { flex: 1; display: grid; align-content: center; gap: clamp(10px, 1vw, 16px); margin: 0; padding: clamp(14px, 1.4vw, 20px) 0; }
 .booking__ticket-row {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 14px;
 }
 .booking__ticket dt { color: rgba(244, 241, 234, 0.45); }
 .booking__ticket dd {
@@ -1707,6 +1587,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   color: var(--white);
 }
 .booking__ticket dd.is-empty { color: rgba(244, 241, 234, 0.3); }
+/* адреса може переноситися — вона довша за інші значення */
+.booking__ticket-row--wrap dd { white-space: normal; color: rgba(244, 241, 234, 0.75); }
 /* щойно змінене значення спалахує золотом */
 .booking__ticket dd.is-new { animation: ticket-new 0.9s ease; }
 @keyframes ticket-new {
@@ -1718,14 +1600,15 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 0;
+  padding-top: clamp(16px, 1.6vw, 24px);
   border-top: 1px dashed rgba(220, 189, 124, 0.3);
 }
 .booking__ticket-total span { color: rgba(244, 241, 234, 0.45); }
 .booking__ticket-total strong {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: clamp(32px, 3vw, 48px);
+  line-height: 1;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   color: var(--gold);
@@ -1735,9 +1618,9 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   position: absolute;
   top: 46%;
   left: 50%;
-  padding: 6px 14px;
+  padding: 8px 20px;
   border: 2px solid var(--gold);
-  font-size: 13px;
+  font-size: clamp(15px, 1.3vw, 20px);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1752,6 +1635,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   transform: translate(-50%, -50%) rotate(-12deg) scale(1);
   transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.booking__ticket.is-done .booking__ticket-main,
 .booking__ticket.is-done dl,
 .booking__ticket.is-done .booking__ticket-total { opacity: 0.5; transition: opacity 0.4s; }
 
@@ -2393,21 +2277,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
       linear-gradient(180deg, var(--black) 0%, rgba(5, 5, 5, 0.72) 12%, rgba(5, 5, 5, 0.38) 30%, rgba(5, 5, 5, 0) 46%),
       linear-gradient(0deg, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.78) 38%, rgba(5, 5, 5, 0.2) 66%, rgba(5, 5, 5, 0) 80%);
   }
-  /* шкала: лише крапки без назв, угорі праворуч над текстом */
-  .about__rail {
-    top: 18%;
-    right: 16px;
-    gap: 22px;
-    padding-right: 0;
-    transform: none;
-  }
-  .about__rail::before,
-  .about__rail::after { top: 4px; bottom: 4px; }
-  .about__rail span,
-  .about__rail b { display: none; }
-  .about__rail li { width: 7px; height: 7px; }
-  .about__rail li::after { right: 0; }
-  .about__place { display: none; }
   .about__num { margin-bottom: 4px; font-size: 42px; }
   .about__eyebrow { margin-bottom: 14px; font-size: 11px; letter-spacing: 0.16em; }
 
@@ -2423,8 +2292,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   .services__eyebrow { margin-bottom: 12px; font-size: 11px; letter-spacing: 0.16em; }
   .services__title { font-size: clamp(28px, 8vw, 44px); }
   .services__menu { grid-column: 1; grid-row: 2; margin-top: -12vw; padding: 0 var(--pad-x) 72px; }
-  .services__label { gap: 10px; font-size: 10px; letter-spacing: 0.16em; white-space: nowrap; }
-  .services__label span { gap: 10px; }
   .services__row { padding: 16px 0; column-gap: 14px; }
   .services__name { font-size: 16px; }
   .services__price { min-width: 0; font-size: 24px; }
@@ -2538,17 +2405,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 .reveal-on .is-in .barbers__title span { transform: none; }
 
 /* лінії біля «Стрижки · Борода · Гоління» розходяться від центру */
-.reveal-on .services__label::before,
-.reveal-on .services__label::after {
-  transform: scaleX(0);
-  transition: transform 0.9s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal-on .services__label::before { transform-origin: right; }
-.reveal-on .services__label::after { transform-origin: left; }
-.reveal-on .services.is-in .services__label::before { transform: scaleX(1); }
-.reveal-on .services.is-in .services__label::after { transform: scaleX(-1); }
-.reveal-on .services__label span { opacity: 0; transition: opacity 0.6s 0.7s ease; }
-.reveal-on .services.is-in .services__label span { opacity: 1; }
 
 /* рядки прайсу — по одному */
 .reveal-on .services__item {
@@ -2567,8 +2423,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   0%, 100% { opacity: 0.5; }
   50%      { opacity: 0.8; }
 }
-.reveal-on .services__note { opacity: 0; transition: opacity 0.8s 1.7s ease; }
-.reveal-on .services.is-in .services__note { opacity: 1; }
 
 /* --- Майстри: фото відкриваються знизу, як завіса, і з розмитості стають чіткими --- */
 .reveal-on .barber__photo {
@@ -2733,8 +2587,23 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid rgba(220, 189, 124, 0.35);
 }
-/* поки немає справжніх акаунтів — іконки приглушені й не реагують на мишку */
-.ft__soc-i { opacity: 0.4; cursor: default; pointer-events: none; }
+/* соцмережі — кнопки без посилань (справжніх акаунтів поки немає): світяться золотом і реагують на мишку й дотик */
+.ft__soc-i {
+  padding: 0;
+  background: rgba(220, 189, 124, 0.06);
+  border-color: rgba(220, 189, 124, 0.6);
+  color: var(--gold);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ft__soc-i:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: rgba(220, 189, 124, 0.14);
+  box-shadow: 0 0 0 4px rgba(220, 189, 124, 0.1);
+}
+.ft__soc-i:active { transform: translateY(0) scale(0.94); }
+.ft__soc-i:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .ft__bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
   margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid rgba(220, 189, 124, 0.14);
@@ -2834,7 +2703,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   .barbers__eyebrow,
   .booking__eyebrow,
   .about__cue { font-size: 12px; }
-  .services__label { font-size: 11px; letter-spacing: 0.12em; }
   /* кнопки першого екрана завжди однакові: у рядку — рівні половини, при переносі — обидві на всю ширину */
   .hero__actions {
     display: grid;
@@ -2946,6 +2814,62 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   color: var(--white);
 }
 .faq__card-text { margin: 0 0 24px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+/* ---------- вікно «Зворотний дзвінок» ---------- */
+.faq__call, .callback button { font-family: inherit; cursor: pointer; }
+.callback {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(32px, 4vw, 44px);
+  border: 1px solid rgba(220, 189, 124, 0.28);
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.callback::backdrop {
+  background: rgba(5, 5, 5, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.callback[open] { animation: callback-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.callback[open]::backdrop { animation: callback-fade 0.35s ease; }
+@keyframes callback-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes callback-fade { from { opacity: 0; } }
+.callback__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  transition: transform 0.2s;
+}
+.callback__close:hover { transform: rotate(90deg); }
+.callback__close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.callback__close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.callback__eyebrow { margin-bottom: 16px; font-size: 12px; }
+.callback__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.15;
+  color: var(--white);
+}
+.callback__text { margin: 0 0 26px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.callback__fields { display: grid; gap: 22px; }
+.callback__submit { width: 100%; margin-top: 30px; }
+.callback__submit[aria-busy="true"] { opacity: 0.7; cursor: progress; transform: none; }
+.callback__form.was-tried .field :invalid { border-bottom-color: rgba(214, 120, 96, 0.75); }
+.callback__done .callback__text { margin-bottom: 28px; }
+.callback__done-phone { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .callback[open], .callback[open]::backdrop { animation: none; }
+}
 /* від 1024 px — дві колонки ≈ 5/7: ліворуч заголовок і картка, праворуч питання на всю ширину колонки */
 @media (min-width: 1024px) {
   .faq__inner {
@@ -3098,14 +3022,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </picture>
         <canvas class="about__canvas" aria-hidden="true"></canvas>
         <div class="about__shade" aria-hidden="true"></div>
-        <!-- шкала шляху праворуч: чотири зупинки, золото доходить до поточної -->
-        <ol class="about__rail" aria-hidden="true">
-          <li><span>01</span><b>Арка</b></li>
-          <li><span>02</span><b>Двір</b></li>
-          <li><span>03</span><b>Двері</b></li>
-          <li><span>04</span><b>Крісло</b></li>
-        </ol>
-        <p class="about__place" aria-hidden="true">Львів · Підзамче</p>
         <!-- підказка на старті: зникає, щойно почали гортати -->
         <p class="about__cue" aria-hidden="true">Гортайте — зайдемо всередину</p>
       </div>
@@ -3154,7 +3070,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
             <p class="services__eyebrow">{{ home.services.eyebrow }}</p>
             <h2 class="services__title" id="services-title"><span>{{ home.services.title }}</span></h2>
           </header>
-          <p class="services__label"><span>{{ home.services.label }}</span></p>
           <ul class="services__list">
 {{#each home.services.items}}
           <li class="services__item{{#if featured}} services__item--featured{{/if}}">
@@ -3166,7 +3081,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           </li>
 {{/each}}
           </ul>
-          <p class="services__note">{{ home.services.note }}</p>
         </div>
       </div>
     </section>
@@ -3225,10 +3139,16 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         <!-- «Ваш запис»: підсумок збирається наживо з полів форми (лише для ока — форма й так усе містить) -->
         <aside class="booking__ticket" aria-hidden="true">
           <p class="booking__ticket-head">Ваш запис <span class="booking__ticket-dot"></span></p>
+          <!-- послуга — великим шрифтом заголовків, під нею тривалість -->
+          <div class="booking__ticket-main">
+            <p class="booking__ticket-service is-empty" data-t="service">Оберіть послугу</p>
+            <p class="booking__ticket-meta is-empty" data-t="duration">тривалість і ціна з’являться тут</p>
+          </div>
           <dl>
-            <div class="booking__ticket-row"><dt>Послуга</dt><dd class="is-empty" data-t="service">—</dd></div>
             <div class="booking__ticket-row"><dt>Майстер</dt><dd data-t="master">Будь-який</dd></div>
-            <div class="booking__ticket-row"><dt>Коли</dt><dd class="is-empty" data-t="when">—</dd></div>
+            <div class="booking__ticket-row"><dt>Дата</dt><dd class="is-empty" data-t="date">—</dd></div>
+            <div class="booking__ticket-row"><dt>Час</dt><dd class="is-empty" data-t="time">—</dd></div>
+            <div class="booking__ticket-row booking__ticket-row--wrap"><dt>Де</dt><dd>{{ contacts.address }}</dd></div>
           </dl>
           <p class="booking__ticket-total"><span>До сплати</span><strong data-t="price">0 ₴</strong></p>
           <span class="booking__ticket-stamp">Прийнято</span>
@@ -3265,7 +3185,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
                   <button type="button"><selectedcontent></selectedcontent></button>
                   <option value="" selected disabled>Оберіть послугу</option>
 {{#each home.services.items}}
-                  <option value="{{ name }}"><span class="opt__name">{{ name }}</span> <span class="opt__price">{{{ price_html }}}</span></option>
+                  <option value="{{ name }}" data-time="{{ time | plain }}"><span class="opt__name">{{ name }}</span> <span class="opt__price">{{{ price_html }}}</span></option>
 {{/each}}
                 </select>
               </label>
@@ -3367,10 +3287,10 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           <div class="faq__card">
             <p class="faq__card-title">{{ home.faq.card.title }}</p>
             <p class="faq__card-text">{{ home.faq.card.text }}</p>
-            <a class="btn-gold" href="#booking">
+            <button class="btn-gold faq__call" type="button" data-callback aria-haspopup="dialog">
               {{ home.faq.card.button }}
               <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            </button>
           </div>
         </div>
         <ul class="faq__list">
@@ -3385,9 +3305,47 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
         </ul>
       </div>
     </section>
+
+    <!-- Вікно «Зворотний дзвінок»: ім'я й телефон → та сама Google Таблиця, що й форма запису (послуга «Зворотний дзвінок»).
+         Відкривається кнопкою з картки «Не знайшли відповіді?» -->
+    <dialog class="callback" aria-labelledby="callback-title" data-clarity-mask="true">
+      <button class="callback__close" type="button" aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <form class="callback__form" novalidate>
+        <div class="sr-only" aria-hidden="true">
+          <label>Не заповнюйте це поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="faq__eyebrow callback__eyebrow">{{ home.faq.callback.eyebrow }}</p>
+        <h2 class="callback__title" id="callback-title">{{ home.faq.callback.title }}</h2>
+        <p class="callback__text">{{ home.faq.callback.text }}</p>
+        <div class="callback__fields">
+          <label class="field">
+            <span class="field__label">Ім'я <b aria-hidden="true">*</b></span>
+            <input type="text" name="name" autocomplete="given-name" placeholder="Як до вас звертатися" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон <b aria-hidden="true">*</b></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380" required>
+          </label>
+        </div>
+        <p class="booking__error callback__error" role="alert" hidden>Вкажіть ім'я і номер телефону, щоб ми могли передзвонити.</p>
+        <button class="btn-gold callback__submit" type="submit">
+          {{ home.faq.callback.button }}
+          <svg class="btn-gold__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="booking__consent">Натискаючи кнопку, ви погоджуєтесь з <a href="privacy.html">політикою конфіденційності</a>.</p>
+      </form>
+      <div class="callback__done" role="status" hidden>
+        <p class="faq__eyebrow callback__eyebrow">Заявку прийнято</p>
+        <h2 class="callback__title">Дякуємо<span class="callback__done-name"></span>!</h2>
+        <p class="callback__text">{{ home.faq.callback.done_text }} <span class="callback__done-phone"></span></p>
+        <button class="btn-ghost callback__ok" type="button">Закрити</button>
+      </div>
+    </dialog>
   </main>
 
-    <!-- Футер: лого, опис і соцмережі, сайт, послуги, контакти. Соцмережі — іконки без посилань (справжніх акаунтів немає) -->
+    <!-- Футер: лого, опис і соцмережі, сайт, послуги, контакти. Соцмережі — кнопки без посилань (справжніх акаунтів немає) -->
     <footer class="ft ft--a" id="contacts">
       <div class="ft-a__grid">
         <div class="ft-a__brand">
@@ -3403,8 +3361,8 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
           <p class="ft__desc">{{ contacts.footer_text }}</p>
           <!-- TODO: соцмережі — замінити на посилання <a href="https://…" target="_blank" rel="noopener noreferrer"> на справжні акаунти -->
           <div class="ft__soc">
-            <span class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></span>
-            <span class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></span>
+            <button type="button" class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg><span class="sr-only">Telegram</span></button>
+            <button type="button" class="ft__soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span class="sr-only">Instagram</span></button>
           </div>
         </div>
         <div class="ft-a__col">
@@ -3611,8 +3569,6 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   const poster = section.querySelector('.about__poster');
   const portraitSource = section.querySelector('.about__sticky source');
   const steps = Array.from(section.querySelectorAll('.about__step'));
-  const rail = section.querySelector('.about__rail');
-  const railItems = rail ? Array.from(rail.children) : [];
 
   const COUNT = Number(section.dataset.frames) || 0;
   const PATH = section.dataset.path || '';
@@ -3629,24 +3585,10 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
 
   section.classList.add('about--js');
 
-  // шкала праворуч: поточна зупинка світиться, пройдені — золоті
-  function setRail(index) {
-    if (!rail) return;
-    railItems.forEach((li, k) => {
-      li.classList.toggle('is-active', k === index);
-      li.classList.toggle('is-done', k < index);
-    });
-    const last = Math.max(railItems.length - 1, 1);
-    rail.style.setProperty('--rail', String(Math.max(index, 0) / last));
-  }
-
   // Зупинки: картка з текстом проявляється, коли зупинка проходить середину екрана
   const stepIo = new IntersectionObserver((entries) => {
     for (const e of entries) {
       e.target.classList.toggle('is-active', e.isIntersecting);
-      if (e.isIntersecting) setRail(steps.indexOf(e.target));
-      // над першою зупинкою (ще на вулиці) шкала порожня
-      else if (e.target === steps[0] && e.boundingClientRect.top > 0) setRail(-1);
       // без анімацій замість руху показуємо один кадр на кожну зупинку
       if (reduce && e.isIntersecting && poster && COUNT) {
         const i = Number(e.target.dataset.frame) || 0;
@@ -3846,28 +3788,18 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   }
 })();
   </script>
-  <!-- «Про нас»: підписи не наїжджають на картки з текстом -->
+  <!-- «Про нас»: підказка «Гортайте…» не наїжджає на першу картку з текстом -->
   <script>
 (function () {
   const section = document.querySelector('.about');
   if (!section) return;
-  const place = section.querySelector('.about__place');
   const cue = section.querySelector('.about__cue');
   const steps = Array.from(section.querySelectorAll('.about__step'));
   if (!steps.length) return;
-  const GAP = 24;
-  const near = (a, b) => a.left < b.right + GAP && a.right > b.left - GAP && a.top < b.bottom + GAP && a.bottom > b.top - GAP;
   let raf = 0;
 
   function check() {
     raf = 0;
-    // «Львів · Підзамче» (лише на широкому екрані): ховаємо, коли поруч видима картка
-    if (place && place.offsetParent) {
-      const pr = place.getBoundingClientRect();
-      const hit = steps.some((st) => st.classList.contains('is-active') &&
-        near(st.querySelector('.about__card').getBoundingClientRect(), pr));
-      place.classList.toggle('is-hidden', hit);
-    }
     // «Гортайте…»: ховаємо, щойно перша картка починає з'являтися (трохи раніше, ніж вона стане видимою)
     if (cue) {
       const top = steps[0].getBoundingClientRect().top;
@@ -4178,16 +4110,16 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     if (!ticket || !tEl) return;
     const opt = f.service.selectedOptions[0];
     const hasService = !!f.service.value;
-    setT('service', hasService ? f.service.value : '—', !hasService);
+    setT('service', hasService ? f.service.value : 'Оберіть послугу', !hasService);
+    setT('duration', hasService ? (opt.dataset.time || '') : 'тривалість і ціна з’являться тут', !hasService);
     const mOpt = f.master.selectedOptions[0];
     setT('master', f.master.value === 'any' ? 'Будь-який' : mOpt.querySelector('.opt__name').textContent, false);
     const t = form.querySelector('.slot input:checked');
-    let when = '—';
-    if (f.date.value) {
-      when = new Date(f.date.value + 'T00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
-      if (t) when += ', ' + t.value;
-    }
-    setT('when', when, !f.date.value);
+    const date = f.date.value
+      ? new Date(f.date.value + 'T00:00').toLocaleDateString('uk-UA', { weekday: 'short', day: 'numeric', month: 'long' })
+      : '—';
+    setT('date', date, !f.date.value);
+    setT('time', t ? t.value : '—', !t);
     const price = hasService ? Number(opt.querySelector('.opt__price').textContent.replace(/[^0-9]/g, '')) : 0;
     if (price !== shownPrice) countPrice(price);
     ticket.classList.toggle('is-filled', hasService || !!f.date.value || f.master.value !== 'any');
@@ -4216,7 +4148,7 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
   // Заявка йде лише в Google Таблицю — через веб-застосунок Apps Script (код: _setup/apps-script.gs).
   // Сюди — лише адреса веб-застосунку (https://script.google.com/macros/s/…/exec). Ключі й паролі тут НЕ зберігати:
   // усе, що є в JS, бачить будь-хто. Порожня адреса — форма працює як демо й нічого не надсилає.
-  const LEADS_URL = 'https://script.google.com/macros/s/AKfycbxK7-URCP5NOE2WFD4sCbWaUCsuOQEvP_X9xluJ8eHmSYmK-hRylywV0uUYaoIWWFph/exec';
+  const LEADS_URL = window.DVIR_LEADS_URL = 'https://script.google.com/macros/s/AKfycbxK7-URCP5NOE2WFD4sCbWaUCsuOQEvP_X9xluJ8eHmSYmK-hRylywV0uUYaoIWWFph/exec';
   const masterGen = {{{ js_master_gen }}};
   const masterName = {{{ js_master_name }}};
   const submitBtn = form.querySelector('.booking__submit');
@@ -4311,6 +4243,108 @@ body.menu-open .topbar__cta { opacity: 0; pointer-events: none; }
     if (ticket) ticket.classList.remove('is-done');
     renderTicket();
     f.name.focus();
+  });
+})();
+  </script>
+  <!-- Вікно «Зворотний дзвінок»: ім'я й телефон → Google Таблиця (та сама адреса, що в формі запису) -->
+  <script>
+(function () {
+  const dlg = document.querySelector('.callback');
+  const openers = document.querySelectorAll('[data-callback]');
+  if (!dlg || !openers.length) return;
+  // браузер без <dialog> — кнопка просто веде до форми запису
+  if (typeof dlg.showModal !== 'function') {
+    openers.forEach((b) => b.addEventListener('click', () => { location.hash = '#booking'; }));
+    return;
+  }
+  const form = dlg.querySelector('.callback__form');
+  const done = dlg.querySelector('.callback__done');
+  const error = dlg.querySelector('.callback__error');
+  const submit = dlg.querySelector('.callback__submit');
+  const errorText = error.textContent;
+  const f = form.elements;
+  let sending = false;
+
+  // у номері мають бути щонайменше 10 цифр (0671234567 або +380 67 123 45 67)
+  const phoneOk = () => f.phone.value.replace(/\D/g, '').length >= 10;
+  f.phone.addEventListener('input', () => f.phone.setCustomValidity(''));
+
+  function open() {
+    form.hidden = false;
+    done.hidden = true;
+    form.classList.remove('was-tried');
+    error.hidden = true;
+    dlg.showModal();
+    f.name.focus();
+  }
+  openers.forEach((b) => b.addEventListener('click', open));
+  dlg.querySelector('.callback__close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.callback__ok').addEventListener('click', () => dlg.close());
+  // клік по затемненню довкола вікна теж закриває
+  dlg.addEventListener('click', (e) => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+
+  async function send() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const data = new URLSearchParams({
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      service: 'Зворотний дзвінок',
+      master: 'Будь-який',
+      date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+      time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+      note: 'Просить передзвонити (вікно з «Частих питань»)',
+      website: f.website.value,
+      page: location.href,
+    });
+    const res = await fetch(window.DVIR_LEADS_URL, { method: 'POST', body: data });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) throw new Error('callback not saved');
+  }
+
+  function showDone() {
+    dlg.querySelector('.callback__done-name').textContent = ', ' + f.name.value.trim();
+    dlg.querySelector('.callback__done-phone').textContent = 'Номер: ' + f.phone.value.trim();
+    form.hidden = true;
+    done.hidden = false;
+    dlg.querySelector('.callback__ok').focus();
+    form.reset();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    f.phone.setCustomValidity(f.phone.value && !phoneOk() ? 'Номер закороткий' : '');
+    error.textContent = errorText;
+    if (!form.checkValidity()) {
+      form.classList.add('was-tried');
+      error.hidden = false;
+      const first = form.querySelector('.callback__fields :invalid');
+      if (first) first.focus();
+      return;
+    }
+    error.hidden = true;
+    // заповнене поле-пастка — це бот; без адреси заявок — демо: в обох випадках лише подяка
+    if (f.website.value || !window.DVIR_LEADS_URL) { showDone(); return; }
+    sending = true;
+    submit.disabled = true;
+    submit.setAttribute('aria-busy', 'true');
+    try {
+      await send();
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { service: 'Зворотний дзвінок' });
+      showDone();
+    } catch (err) {
+      error.textContent = 'Не вдалося надіслати. Спробуйте ще раз за хвилину або залиште заявку у формі запису.';
+      error.hidden = false;
+    } finally {
+      sending = false;
+      submit.disabled = false;
+      submit.removeAttribute('aria-busy');
+    }
   });
 })();
   </script>
